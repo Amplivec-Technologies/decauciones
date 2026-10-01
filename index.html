@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html lang="es-AR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>deCauciones | Seguro de caución para alquiler</title>
+  <meta name="description"
+    content="Cotizá tu seguro de caución para alquiler residencial con deCauciones. Conocé el costo y el descuento del 15% por transferencia o efectivo, sin tope.">
+  <meta property="og:title" content="deCauciones | Seguro de caución para alquiler">
+  <meta property="og:description"
+    content="Tu alquiler, con respaldo. Calculá el costo de tu caución y conocé las coberturas para inquilinos y propietarios.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="deCauciones">
+  <meta property="og:locale" content="es_AR">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/quote.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="header-slot" data-include="partials/navbar.html">
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="#cotizador">
+          de<span>Cauciones</span>
+          <span class="brand-dot" aria-hidden="true">.</span>
+        </a>
+        <a class="button button-small" href="#cotizador">Cotizar</a>
+      </div>
+    </header>
+  </div>
+
+  <main id="contenido">
+    <section class="quote-section" id="cotizador" aria-labelledby="quote-title">
+      <div class="container">
+        <div class="quote-heading">
+          <p class="eyebrow">Seguro de caución para alquileres</p>
+          <h1 id="quote-title">Tu próximo alquiler,<br> <span class="heading-accent">con respaldo.</span></h1>
+        </div>
+
+        <div class="quote-card">
+          <div class="quote-card-heading">
+            <h2>Cotizá tu caución</h2>
+          </div>
+          <form id="quote-form" novalidate>
+            <fieldset id="quote-fields" class="form-fields" disabled>
+              <legend class="visually-hidden">Datos para cotizar la caución</legend>
+              <div class="money-grid">
+                <div class="field">
+                  <label for="rent">Alquiler mensual <span class="label-unit">ARS</span></label>
+                  <div class="money-input">
+                    <span aria-hidden="true">$</span>
+                    <input id="rent" name="rent" type="text" inputmode="decimal" placeholder="Ej. 500.000"
+                      aria-describedby="rent-hint rent-error" required>
+                  </div>
+                  <p class="field-hint" id="rent-hint">El valor mensual de tu contrato.</p>
+                  <p class="field-error" id="rent-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="expenses">Expensas mensuales <span class="label-unit">ARS</span></label>
+                  <div class="money-input">
+                    <span aria-hidden="true">$</span>
+                    <input id="expenses" name="expenses" type="text" inputmode="decimal" placeholder="Ej. 50.000"
+                      aria-describedby="expenses-hint expenses-error" required>
+                  </div>
+                  <p class="field-hint" id="expenses-hint">Si no pagás expensas, ingresá 0.</p>
+                  <p class="field-error" id="expenses-error" hidden></p>
+                </div>
+              </div>
+              <div class="details-grid">
+                <fieldset class="field duration-field">
+                  <legend>Duración del contrato</legend>
+                  <div class="duration-options" id="duration-options" aria-describedby="duration-error"></div>
+                  <p class="field-error" id="duration-error" hidden></p>
+                </fieldset>
+                <div class="field">
+                  <label for="province">Provincia</label>
+                  <select id="province" name="province" aria-describedby="province-error" required>
+                    <option value="">Seleccioná</option>
+                  </select>
+                  <p class="field-error" id="province-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="rooms">Ambientes</label>
+                  <select id="rooms" name="rooms" aria-describedby="rooms-error" required>
+                    <option value="">Seleccioná</option>
+                  </select>
+                  <p class="field-error" id="rooms-error" hidden></p>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="button quote-submit" type="submit">Cotizar <span aria-hidden="true">↗</span></button>
+                <button class="text-button" type="reset">Limpiar datos</button>
+              </div>
+            </fieldset>
+            <p class="form-summary" id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          </form>
+          <noscript>
+            <p class="notice">Activá JavaScript para cotizar. Podés leer las coberturas y los planes a continuación.</p>
+          </noscript>
+
+          <section class="quote-result" id="quote-result" aria-labelledby="result-title" hidden>
+            <h3 id="result-title" tabindex="-1">Costo de la caución</h3>
+            <p class="result-price" id="result-price"></p>
+            <ul class="quote-benefits" aria-label="Beneficios del seguro" role="list">
+              <li><span class="benefit-icon" aria-hidden="true">✓</span><strong>Contratación en 15 minutos</strong></li>
+              <li><span class="benefit-icon" aria-hidden="true">✓</span><strong>Proceso totalmente digital</strong></li>
+            </ul>
+            <p class="notice stale-notice" id="stale-notice" hidden>Cambiaste los datos. Volvé a cotizar para actualizar
+              el importe.</p>
+            <section class="payment-options" id="payment-options" aria-labelledby="payment-title" hidden>
+              <h4 id="payment-title">Modalidades de pago</h4>
+              <ul class="payment-list">
+                <li>
+                  <p class="payment-discount" id="transfer-discount-label"></p>
+                  <p>Transferencia / billetera virtual <strong class="payment-price" data-payment-price></strong></p>
+                  <p class="payment-description">Incluye transferencias desde billeteras virtuales.</p>
+                </li>
+                <li>
+                  <p class="payment-discount" id="cash-discount-label"></p>
+                  <p>Efectivo <strong class="payment-price" data-payment-price></strong></p>
+                  <p class="payment-description">A través de redes de pago como Pago Fácil y Rapipago.</p>
+                </li>
+              </ul>
+            </section>
+            <dl class="result-summary" id="result-summary"></dl>
+            <p class="result-includes">
+              La caución contempla garantías de alquiler, expensas ordinarias, impuestos, tasas
+              y servicios cubiertos, sustitución del depósito y ocupación indebida, según las condiciones de la póliza.
+              El costo base incluye todos los conceptos de la caución. El descuento se aplica sobre el costo total de la
+              caución.
+              Las coberturas opcionales de incendio y hogar
+              integral se cotizan por separado.
+              Cotizar no implica aprobación ni emisión.
+            </p>
+            <div class="result-actions">
+              <a class="text-link" href="#planes">Conocé los planes</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section plans-section" id="planes" aria-labelledby="plans-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Un respaldo, distintas coberturas</p>
+          <h2 id="plans-title">Conocé los planes.</h2>
+        </div>
+        <div class="plans-grid">
+          <article class="plan-card"><span class="plan-number" aria-hidden="true">01</span>
+            <p class="plan-kicker">El punto de partida</p>
+            <h3>Alquiler Esencial</h3>
+            <p>La garantía de caución para respaldar las obligaciones del contrato de alquiler.</p>
+            <ul class="check-list">
+              <li>Garantías de la caución residencial.</li>
+              <li>Respaldo al propietario ante incumplimientos cubiertos.</li>
+            </ul>
+            <p class="plan-beneficiary">Caución · asegurado: propietario</p>
+          </article>
+          <article class="plan-card plan-card-accent"><span class="plan-number" aria-hidden="true">02</span>
+            <p class="plan-kicker">Cobertura opcional para el inmueble</p>
+            <h3>Alquiler Protegido</h3>
+            <p>Podés sumar a Esencial coberturas para proteger el edificio frente a un incendio.</p>
+            <ul class="check-list">
+              <li>Incendio del edificio a primer riesgo.</li>
+              <li>Responsabilidad civil por incendio o explosión.</li>
+            </ul>
+            <p class="plan-beneficiary">Adicionales · beneficiario: propietario</p>
+          </article>
+          <article class="plan-card"><span class="plan-number" aria-hidden="true">03</span>
+            <p class="plan-kicker">Cobertura opcional para tu hogar</p>
+            <h3>Alquiler Full</h3>
+            <p>Podés agregar al esquema de Protegido un seguro de hogar integral y asistencia premium.</p>
+            <ul class="check-list">
+              <li>Coberturas complementarias de hogar.</li>
+              <li>Asistencia premium para el inquilino.</li>
+              <li>Adicional de hogar de pago mensual.</li>
+            </ul>
+            <p class="plan-beneficiary">Adicionales · beneficiario: inquilino</p>
+          </article>
+        </div>
+        <p class="section-note">Los seguros de incendio y hogar integral son opcionales. Sus importes no están incluidos
+          en el costo de la caución que muestra el cotizador.</p>
+      </div>
+    </section>
+
+    <section class="section" id="coberturas" aria-labelledby="coverage-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Lo importante, a la vista</p>
+          <h2 id="coverage-title">¿Qué cubre la caución?</h2>
+        </div>
+        <div class="coverage-grid">
+          <article class="coverage-card coverage-featured"><span class="coverage-index" aria-hidden="true">01</span>
+            <h3>Alquiler</h3>
+            <p>Alquileres impagos correspondientes al período de vigencia del contrato.</p>
+          </article>
+          <article class="coverage-card"><span class="coverage-index" aria-hidden="true">02</span>
+            <h3>Expensas</h3>
+            <p>Expensas comunes ordinarias impagas durante la vigencia del contrato.</p>
+          </article>
+          <article class="coverage-card"><span class="coverage-index" aria-hidden="true">03</span>
+            <h3>Impuestos, tasas y servicios</h3>
+            <p>Falta de pago de los conceptos cubiertos. La documentación incluye luz, gas y agua corriente.</p>
+          </article>
+          <article class="coverage-card"><span class="coverage-index" aria-hidden="true">04</span>
+            <h3>Depósito de garantía</h3>
+            <p>Sustitución del depósito de garantía exigido por el propietario.</p>
+          </article>
+          <article class="coverage-card"><span class="coverage-index" aria-hidden="true">05</span>
+            <h3>Ocupación indebida</h3>
+            <p>Ocupación posterior al vencimiento del contrato, en los términos previstos por la póliza.</p>
+          </article>
+        </div>
+        <p class="section-note">Las coberturas se rigen por los límites, requisitos y condiciones de la póliza.</p>
+      </div>
+    </section>
+
+    <section class="section process-section" id="como-funciona" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Del primer cálculo a la póliza</p>
+          <h2 id="process-title">Cada paso, más claro.</h2>
+        </div>
+        <ol class="process-grid">
+          <li><span class="process-number" aria-hidden="true">1</span>
+            <h3>Cotización y plan</h3>
+            <p>Se cotiza la caución y se elige la cobertura adecuada para el alquiler.</p>
+          </li>
+          <li><span class="process-number" aria-hidden="true">2</span>
+            <h3>Validación y datos</h3>
+            <p>Se evalúan los ingresos y antecedentes, y se completan los datos del contrato y sus participantes.</p>
+          </li>
+          <li><span class="process-number" aria-hidden="true">3</span>
+            <h3>Firma y pago</h3>
+            <p>Se realiza la firma digital y se completa el pago por los medios habilitados.</p>
+          </li>
+          <li><span class="process-number" aria-hidden="true">4</span>
+            <h3>Emisión</h3>
+            <p>Con las validaciones cumplidas y el pago acreditado, se emite la póliza.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="para-quien" aria-labelledby="audience-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Un alquiler. Distintas miradas.</p>
+          <h2 id="audience-title">Respaldo para cada parte.</h2>
+        </div>
+        <div class="audience-grid">
+          <article class="audience-card">
+            <p class="audience-label">Si sos inquilino</p>
+            <h3>Tu próximo paso empieza acá.</h3>
+            <p>Conocé una alternativa de garantía para tu alquiler, calculá su costo y entendé qué se necesita para
+              avanzar.</p><a class="text-link" href="#cotizador">Cotizá tu caución <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="audience-card">
+            <p class="audience-label">Si sos propietario</p>
+            <h3>Tu contrato, con respaldo.</h3>
+            <p>Conocé las garantías que protegen frente a incumplimientos cubiertos. El seguro de caución es emitido
+              por Hipotecario Seguros.</p><a class="text-link" href="#coberturas">Explorá las coberturas <span
+                aria-hidden="true">↗</span></a>
+          </article>
+          <article class="audience-card">
+            <p class="audience-label">Si gestionás alquileres</p>
+            <h3>Información para acompañar.</h3>
+            <p>Información clara sobre la caución emitida por Hipotecario Seguros para inmobiliarias, administradores y
+              profesionales que acompañan a inquilinos y propietarios.</p>
+            <a class="text-link" href="#como-funciona">Conocé el proceso <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="preguntas" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="section-heading">
+          <p class="eyebrow">Antes de dar el próximo paso</p>
+          <h2 id="faq-title">Tus preguntas,<br>más simples.</h2>
+          <p>Lo que conviene saber sobre la caución de alquiler.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>¿Qué es un seguro de caución de alquiler?</summary>
+            <div>
+              <p>Es un seguro que contrata el inquilino y que brinda respaldo financiero al propietario ante
+                incumplimientos contractuales cubiertos. El alcance está definido en la póliza.</p>
+            </div>
+          </details>
+          <details>
+            <summary>¿Qué datos necesito para cotizar?</summary>
+            <div>
+              <p>El monto mensual del alquiler y las expensas, la duración del contrato, la provincia y la cantidad de
+                ambientes.</p>
+            </div>
+          </details>
+          <details>
+            <summary>¿Qué incluye el importe que veo?</summary>
+            <div>
+              <p>Es el costo total de la caución para la duración seleccionada.
+                Incluye todos los conceptos de la caución. Debajo se muestra el total aproximado con el 15% de descuento
+                por transferencia, billetera virtual o efectivo, sin tope. Los seguros opcionales de incendio y hogar
+                integral no están incluidos. Cotizar no implica aprobación ni emisión.</p>
+            </div>
+          </details>
+          <details>
+            <summary>¿Qué cubre la caución?</summary>
+            <div>
+              <p>Contempla garantías de alquiler, expensas ordinarias, impuestos, tasas y servicios cubiertos,
+                sustitución del depósito y ocupación indebida. Aplican los límites y condiciones de la póliza.</p>
+            </div>
+          </details>
+          <details>
+            <summary>¿Puedo sumar un avalista?</summary>
+            <div>
+              <p>La política documentada permite sumar ingresos de un avalista para alcanzar la relación requerida entre
+                alquiler e ingresos. Tanto el inquilino como el avalista deben cumplir las condiciones de suscripción.
+                La evaluación la realiza el proceso de validación de la compañía.</p>
+            </div>
+          </details>
+          <details>
+            <summary>¿Cómo se paga?</summary>
+            <div>
+              <p>Podés abonar en un único pago mediante transferencia, billetera virtual o efectivo y acceder a un 15%
+                de descuento sin tope. También podés pagar con tarjeta de crédito en hasta 12 cuotas, con o sin interés
+                según las condiciones disponibles.</p>
+            </div>
+          </details>
+          <details>
+            <summary>¿Quién emite el seguro?</summary>
+            <div>
+              <p>Los seguros son emitidos por Hipotecario Seguros. Esta propuesta de cotización y comercialización
+                se presenta bajo la marca deCauciones.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" aria-labelledby="final-title">
+      <div class="container final-cta-inner">
+        <div>
+          <p class="eyebrow">Tu alquiler empieza con una decisión</p>
+          <h2 id="final-title">Empezá por conocer tu caución.</h2>
+          <p>Completá la información del alquiler para conocer el costo de tu seguro de caución.</p>
+        </div><a class="button button-light" href="#cotizador">Volver al cotizador <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div data-include="partials/footer.html">
+    <footer class="site-footer">
+      <div class="container">
+        <p><strong>deCauciones</strong></p>
+        <p>Los seguros son emitidos por Hipotecario Seguros.</p>
+      </div>
+    </footer>
+  </div>
+</body>
+
+</html>
