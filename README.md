@@ -7,12 +7,16 @@ Landing page y cotizador web de seguros de caución para alquileres residenciale
 
 - Cotización de seguros de caución para alquiler.
 - Presentación del resultado de la cotización.
+- Comparación de pago de contado con descuento y tarjeta en hasta 12 cuotas.
+- Paso voluntario “Me interesa” con formulario de datos personales.
 - Información sobre las principales coberturas.
 - Presentación de las alternativas de cobertura disponibles.
 - Explicación simplificada del funcionamiento de la caución.
 - Información diferenciada para inquilinos, propietarios e intermediarios.
+- Sección y formulario específicos para inmobiliarias y profesionales.
 - Preguntas frecuentes.
 - Diseño responsive para dispositivos móviles, tablets y escritorio.
+- Recursos visuales provisionales reemplazables y navegación móvil accesible.
 
 ## Alcance actual
 
@@ -37,7 +41,22 @@ Los seguros de incendio y hogar integral son opcionales y sus precios no se suma
 Las reglas del cotizador se basan en la documentación y especificaciones comerciales proporcionadas para el proyecto.
 Las fórmulas, coeficientes, coberturas y demás parámetros susceptibles de modificación deben mantenerse centralizados y evitar duplicarse entre componentes.
 No existe simulación de aprobación crediticia o contratación.
-El formulario no persiste ni envía información. La web ofrece cotización e información, sin iniciar solicitudes ni recibir pagos.
+El CTA “Me interesa” permite completar nombre y apellido, DNI, celular y email luego de conocer el precio.
+El formulario profesional solicita nombre y apellido, celular y email.
+Actualmente los envíos están deshabilitados: no hay endpoint ni configuración de privacidad aprobada.
+La interfaz explica este estado y no persiste ni transmite los datos ingresados.
+
+## Arquitectura e integración
+
+- HTML semántico con `navbar.html` y `footer.html` como partials cargados mediante `data-include`.
+- Tokens centralizados en `css/variables.css`; estilos globales, de cotización y de consultas separados.
+- Cálculo y validación de la caución independientes del DOM.
+- Validación y servicio de consultas separados en `js/lead-validation.js` y `js/lead-service.js`.
+- Configuración de consultas en `js/config/leads.js`, sin credenciales en el frontend.
+- Iconografía SVG propia en `img/icons.svg`, con colores tomados de CSS.
+
+Ver [decisiones de UX](docs/ux-redesign.md), [integración de consultas](docs/lead-integration.md),
+[recursos para la diseñadora](docs/visual-assets.md) y [verificaciones realizadas](docs/validation.md).
 
 ## Setup
 

@@ -2,6 +2,7 @@ export const PRODUCT_CONFIG = Object.freeze({
 	currency: "ARS",
 	locale: "es-AR",
 	minorUnitsPerUnit: 100,
+	defaultDurationMonths: 24,
 	premiumFactorDenominator: 100,
 	premiumFactorNumeratorsByTerm: Object.freeze({
 		12: 66,

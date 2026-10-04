@@ -6,6 +6,8 @@
   --color-accent-600: #0faf9a;
   --color-accent-500: #19c3ae;
   --color-accent-100: #ddf7f2;
+  --color-accent-50: #f0faf7;
+  --color-sand-100: #f6f3ec;
   --color-neutral-950: #111827;
   --color-neutral-800: #1f2937;
   --color-neutral-600: #4b5563;
@@ -36,6 +38,11 @@
   --color-shadow-soft: rgb(16 42 67 / 12%);
   --color-border-on-dark: rgb(255 255 255 / 22%);
   --color-transparent: transparent;
+  --color-button-accent: var(--color-accent-700);
+  --color-button-accent-hover: #066055;
+  --color-visual-paper: var(--color-white);
+  --color-visual-ground: #d7e9e5;
+  --color-visual-line: #8caaa4;
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-size-xs: 0.75rem;
   --font-size-micro: 0.6875rem;
@@ -45,7 +52,9 @@
   --font-size-lg: 1.25rem;
   --font-size-xl: 1.5rem;
   --font-size-h2: clamp(1.8rem, 3.5vw, 2.75rem);
-  --font-size-h1: clamp(2rem, 4.6vw, 3.65rem);
+  --font-size-h1: clamp(2rem, 4vw, 3.35rem);
+  --font-size-price: clamp(2rem, 4.5vw, 3.25rem);
+  --font-size-discount-price: clamp(1.125rem, 2vw, 1.5rem);
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -70,4 +79,17 @@
   --height-header: 4.5rem;
   --height-control: 3rem;
   --transition-fast: 160ms ease;
+  --transition-reveal: 220ms ease;
+  --width-reading: 38rem;
+  --width-form: 42rem;
+  --height-touch: 2.75rem;
+  --icon-size: 1.5rem;
+  --icon-size-sm: 1rem;
+  --icon-size-lg: 2rem;
+  --shadow-menu: 0 16px 40px var(--color-shadow-soft);
+  --layer-header: 20;
+  --layer-skip: 30;
+  --aspect-hero-visual: 2.2;
+  --aspect-home-visual: 1.4;
+  --aspect-agency-visual: 1.2;
 }

@@ -1,5 +1,14 @@
 import { loadSharedLayout } from "./shared-layout.js";
 import { initQuote } from "./quote-ui.js";
+import { initLeads } from "./lead-ui.js";
+import { initNavigation } from "./navigation.js";
 
-initQuote();
+const leads = initLeads();
+
+initQuote({
+	onCalculated: leads.setQuote,
+	onInvalidated: leads.invalidateQuote,
+});
+
+initNavigation();
 void loadSharedLayout();

@@ -4,7 +4,7 @@ import { formatCurrency, formatMoneyInput, parseMoneyToCents } from "./currency.
 import { validateQuote } from "./quote-validation.js";
 import { calculateQuote } from "./quote-calculation.js";
 
-export function initQuote() {
+export function initQuote(callbacks = {}) {
 	const form = document.querySelector("#quote-form");
 
 	if (!form) {
@@ -19,7 +19,6 @@ export function initQuote() {
 	const title = document.querySelector("#result-title");
 	const status = document.querySelector("#form-status");
 	const staleNotice = document.querySelector("#stale-notice");
-	const summary = document.querySelector("#result-summary");
 	const durationOptions = document.querySelector("#duration-options");
 	const paymentOptions = document.querySelector("#payment-options");
 	const paymentPrices = document.querySelectorAll("[data-payment-price]");
@@ -37,6 +36,7 @@ export function initQuote() {
 			name: "duration",
 			value: String(months),
 			id: `duration-${months}`,
+			defaultChecked: months === PRODUCT_CONFIG.defaultDurationMonths,
 			required: true,
 		});
 
@@ -80,53 +80,29 @@ export function initQuote() {
 	}
 
 	function renderResult(quote) {
-		const province = PROVINCES.find((item) => item.code === quote.inputs.province);
-		const rooms = PRODUCT_CONFIG.roomCategories.find((category) => category.value === quote.inputs.rooms);
-
-		const rows = [
-			["Alquiler mensual", formatCurrency(quote.inputs.rentCents)],
-			["Expensas mensuales", formatCurrency(quote.inputs.expensesCents)],
-			["Duración", `${quote.durationMonths} meses`],
-			["Provincia", province.name],
-			["Ambientes", rooms.label],
-		];
-
-		summary.replaceChildren(...rows.map(([label, value]) => {
-			const item = document.createElement("div");
-			const term = document.createElement("dt");
-			const description = document.createElement("dd");
-			term.textContent = label;
-			description.textContent = value;
-			item.append(term, description);
-			return item;
-		}));
-
-		title.textContent = "Costo de la caución";
+		title.textContent = "Costo de tu caución";
 		document.querySelector("#result-price").textContent = formatCurrency(quote.premiumCents);
 
-		document.querySelector("#transfer-discount-label").textContent =
-			`${quote.paymentDiscountPercent}% OFF con transferencia — sin tope`;
+		document.querySelector("#result-validity").textContent =
+			`Para ${quote.durationMonths} meses de contrato.`;
 
 		document.querySelector("#cash-discount-label").textContent =
-			`${quote.paymentDiscountPercent}% OFF en efectivo — sin tope`;
+			`${quote.paymentDiscountPercent}% OFF sin tope`;
 
 		paymentPrices.forEach((element) => {
-			element.textContent = `(${formatCurrency(quote.discountedPremiumCents)})`;
+			element.textContent = formatCurrency(quote.discountedPremiumCents);
 		});
 
 		paymentOptions.hidden = false;
 		result.hidden = false;
 		result.dataset.stale = "false";
 		staleNotice.hidden = true;
+		callbacks.onCalculated?.(quote);
 
-		announce(
-			`Costo de la caución: ${formatCurrency(quote.premiumCents)} para ${quote.durationMonths} meses. ` +
-			`Con transferencia, billetera virtual o efectivo: ${formatCurrency(quote.discountedPremiumCents)}.`,
-			"success"
-		);
+		announce("¡Tu cotización está lista!", "success");
 
 		title.focus({ preventScroll: true });
-		result.scrollIntoView({ block: "nearest", behavior: "instant" });
+		result.scrollIntoView({ block: "start" });
 	}
 
 	function markStale() {
@@ -142,6 +118,7 @@ export function initQuote() {
 		title.textContent = "Cotización anterior · datos modificados";
 		staleNotice.hidden = false;
 		paymentOptions.hidden = true;
+		callbacks.onInvalidated?.();
 		announce("Cambiaste los datos. Volvé a cotizar para actualizar el resultado.");
 	}
 
@@ -162,12 +139,16 @@ export function initQuote() {
 			return;
 		}
 
+		form.setAttribute("aria-busy", "true");
+
 		try {
 			renderResult(calculateQuote(validation.values));
 		} catch (error) {
 			markStale();
 			announce("No pudimos calcular la cotización. Intentá de nuevo más tarde.", "error");
 			console.error(error);
+		} finally {
+			form.removeAttribute("aria-busy");
 		}
 	});
 
@@ -211,16 +192,21 @@ export function initQuote() {
 
 		result.hidden = true;
 		result.dataset.stale = "false";
-		summary.replaceChildren();
 		document.querySelector("#result-price").textContent = "";
 		staleNotice.hidden = true;
 		paymentOptions.hidden = true;
+		callbacks.onInvalidated?.();
 
 		paymentPrices.forEach((element) => {
 			element.textContent = "";
 		});
 
 		announce("Datos y cotización borrados.");
+		form.elements.namedItem("rent").focus();
+	});
+
+	document.querySelector("#edit-quote").addEventListener("click", (event) => {
+		event.preventDefault();
 		form.elements.namedItem("rent").focus();
 	});
 
