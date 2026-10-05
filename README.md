@@ -17,6 +17,7 @@ Landing page y cotizador web de seguros de caución para alquileres residenciale
 - Preguntas frecuentes.
 - Diseño responsive para dispositivos móviles, tablets y escritorio.
 - Recursos visuales provisionales reemplazables y navegación móvil accesible.
+- Política de Privacidad y Términos de Uso con URLs independientes y enlaces en el footer compartido.
 
 ## Alcance actual
 
@@ -26,13 +27,15 @@ El cotizador calcula localmente el costo total de la caución: alquiler mensual 
 El formulario solicita alquiler mensual, expensas mensuales, duración del contrato, provincia y cantidad de ambientes.
 
 &nbsp;
-Debajo del costo base se muestran las modalidades de pago con un 15% de descuento sin tope:
-transferencia/billetera virtual y efectivo mediante redes como Pago Fácil y Rapipago.
+Debajo del costo base se muestra el pago de contado con un 15% de descuento sin tope
+por transferencia, billetera virtual o efectivo, y la alternativa de tarjeta de crédito
+en hasta 12 cuotas, con o sin interés según las condiciones disponibles.
 El descuento se aplica sobre el costo total de la caución, sin modificar la fórmula base.
 Los importes se calculan en centavos con `BigInt`, sin tope comercial de monto, y se redondean al centavo más cercano.
 
 &nbsp;
-Expensas, provincia y ambientes se recopilan en el formulario y se muestran en el resumen para las etapas posteriores del proceso de emisión.
+Expensas, provincia y ambientes se solicitan en el formulario y se mantienen en memoria junto con la cotización.
+El servicio de envío contempla asociarlos a la consulta del interesado cuando se habilite la recepción.
 Estos datos no modifican el costo de la caución ni el descuento.
 Las categorías de ambientes son 1, 2, 3, 4 y 5 o más, sin un máximo de cantidad.
 Los seguros de incendio y hogar integral son opcionales y sus precios no se suman a esta cotización.
@@ -43,20 +46,23 @@ Las fórmulas, coeficientes, coberturas y demás parámetros susceptibles de mod
 No existe simulación de aprobación crediticia o contratación.
 El CTA “Me interesa” permite completar nombre y apellido, DNI, celular y email luego de conocer el precio.
 El formulario profesional solicita nombre y apellido, celular y email.
-Actualmente los envíos están deshabilitados: no hay endpoint ni configuración de privacidad aprobada.
-La interfaz explica este estado y no persiste ni transmite los datos ingresados.
+Actualmente los envíos están deshabilitados: `endpoint`, `privacyUrl` y `consentText` tienen valor `null`
+en `js/config/leads.js`. Completar los formularios no transmite sus datos ni los guarda de forma persistente.
+La existencia de los documentos legales y sus enlaces no habilita por sí misma el envío.
 
 ## Arquitectura e integración
 
 - HTML semántico con `navbar.html` y `footer.html` como partials cargados mediante `data-include`.
 - Tokens centralizados en `css/variables.css`; estilos globales, de cotización y de consultas separados.
+- Inicialización de navegación y partials de las páginas legales en `js/site.js`, sin cargar el cotizador ni modificar la inicialización de la landing.
 - Cálculo y validación de la caución independientes del DOM.
 - Validación y servicio de consultas separados en `js/lead-validation.js` y `js/lead-service.js`.
 - Configuración de consultas en `js/config/leads.js`, sin credenciales en el frontend.
+- Formspree es el proveedor definido para recibir formularios, almacenar las solicitudes y remitir notificaciones
+  a la casilla receptora. La integración no está habilitada en la configuración actual.
+- No existe backend, API, CRM ni base de datos propios para recibir formularios, ni backups o logs de backend
+  administrados por Amplivec. La infraestructura y los registros técnicos de los proveedores son externos.
 - Iconografía SVG propia en `img/icons.svg`, con colores tomados de CSS.
-
-Ver [decisiones de UX](docs/ux-redesign.md), [integración de consultas](docs/lead-integration.md),
-[recursos para la diseñadora](docs/visual-assets.md) y [verificaciones realizadas](docs/validation.md).
 
 ## Setup
 
@@ -81,19 +87,84 @@ También es posible acceder desde otro dispositivo conectado a la misma red reem
 http://IP:8000
 ```
 
+## Documentación legal para usuarios
+
+- [Política de Privacidad](./politica-de-privacidad.html).
+- [Términos y Condiciones de Uso](./terminos-de-uso.html).
+
+Los documentos contienen las identificaciones y condiciones completas, sin campos por completar
+ni avisos visibles de borrador. Indican **Última actualización: 4 de octubre de 2026** y establecen
+que la versión resultará aplicable desde su publicación en el sitio. Su presencia en el repositorio
+no acredita su publicación ni una aprobación jurídica posterior.
+
+Comparten navbar, footer, tokens y estilos generales; `css/legal.css` define el layout documental.
+El footer muestra centrados el copyright con enlace a Amplivec Technologies, los Términos de Uso
+y la Política de Privacidad, separados por `|`. Las páginas legales conservan la directiva `noindex`,
+que no restringe su acceso por URL.
+
+### Operación, datos y accesos
+
+- **Carolina Bessiere** opera deCauciones como Productora Asesora de Seguros, matrícula SSN N.º 83491,
+  y es la responsable del tratamiento. El contacto general y de privacidad es `info@decauciones.com`.
+- La cotización es preliminar e informativa. La web no realiza evaluación crediticia, suscripción,
+  firma contractual, cobro ni emisión; esas etapas pertenecen al circuito posterior de la aseguradora.
+- El cálculo local se distingue del envío de datos personales. Formspree es el proveedor definido
+  para los envíos, con infraestructura en AWS en Estados Unidos, según la Política de Privacidad.
+- **Maximiliano Malvicino**, bajo su marca comercial **Amplivec Technologies**, tiene el acceso
+  de administración a la cuenta de Formspree. Esa función permite consultar las solicitudes almacenadas
+  y se ejerce por cuenta de Carolina, bajo sus instrucciones y con deber de confidencialidad.
+- **Carolina accede a la casilla receptora de los correos**, no a la cuenta de Formspree.
+  Atiende las solicitudes de los titulares y coordina con Maximiliano las actuaciones técnicas necesarias.
+- La conservación se limita al tiempo necesario para atender la consulta y gestionar la solicitud,
+  con eliminación cuando los datos dejen de ser necesarios, salvo obligación legal de conservación.
+  No se establece un plazo fijo de 30 días ni un sistema automático de eliminación.
+- La política contempla acceso dentro de 10 días corridos y rectificación, actualización o supresión
+  dentro de 5 días hábiles, con las excepciones legales aplicables y el canal de reclamo ante la AAIP.
+- Los datos no se utilizan para marketing, newsletters ni campañas promocionales. El contacto por
+  WhatsApp o email se limita a continuar la consulta solicitada.
+
+### Configuración y mantenimiento documental
+
+`js/config/leads.js` conserva `endpoint`, `privacyUrl` y `consentText` sin configurar.
+La página de privacidad ya existe en `politica-de-privacidad.html`; el flujo de autorización
+de contacto de los formularios depende de esa configuración para habilitarse.
+
+Las futuras revisiones deben reflejar los cambios efectivos en la recepción, los accesos,
+los proveedores y el tratamiento de datos, indicando su fecha y comunicando los cambios relevantes.
+Las definiciones comerciales y legales corresponden a Carolina; Maximiliano realiza las tareas
+técnicas que se le encarguen dentro del alcance documentado.
+
+`LICENSE.md` regula la licencia del código y distingue los derechos sobre recursos visuales
+y componentes de terceros. No se enlaza desde la web. Su inclusión en un alojamiento estático,
+si se publica el repositorio completo, depende de la configuración de despliegue.
+
 ## Licencia y propiedad intelectual
 
 &nbsp;
-Este proyecto es software propietario y su código fuente no se distribuye bajo una licencia de código abierto.
+El software es **propietario**. **Maximiliano Malvicino**, actuando comercialmente bajo la marca
+**Amplivec Technologies**, es titular de los derechos patrimoniales sobre el código desarrollado
+específicamente por él para deCauciones. Amplivec Technologies no es una persona jurídica independiente.
 
 &nbsp;
-**deCauciones** cuenta con una licencia perpetua, irrevocable, mundial y libre de regalías adicionales para utilizar, ejecutar, alojar, mantener, modificar, adaptar y continuar desarrollando el software entregado, ya sea directamente o mediante terceros, de acuerdo con los términos establecidos entre las partes.
+La licenciataria es **Carolina Bessiere** para el proyecto **deCauciones**. Una vez cumplidas las condiciones
+comerciales acordadas, adquiere una licencia **no exclusiva, perpetua, irrevocable, mundial y sin regalías
+adicionales posteriores**. Permite uso, operación comercial, despliegue, hosting, copia, backup, migración,
+modificación, adaptación, ampliación y mantenimiento, directamente o mediante terceros contratados.
+No autoriza vender el código como producto independiente, sublicenciarlo como plataforma genérica
+ni redistribuirlo comercialmente fuera de deCauciones.
 
 &nbsp;
-La concesión de esta licencia no implica la transferencia de la titularidad de los derechos de propiedad intelectual, que permanecen en sus respectivos titulares.
+No hubo un contrato formal firmado para el desarrollo. [LICENSE.md](./LICENSE.md) es autosuficiente
+respecto de las partes, la titularidad y el alcance de la licencia; su inclusión no acredita
+el cumplimiento de las condiciones comerciales ni transfiere la titularidad del código.
 
 &nbsp;
-Los componentes, bibliotecas y demás recursos pertenecientes a terceros se encuentran sujetos a sus propias licencias y condiciones de uso.
+Los recursos visuales originales de **Macarena Fernández / Pivota** conservan su titularidad,
+con autorización permanente de uso, reproducción, publicación, adaptación, modificación y explotación
+dentro de deCauciones. Esa autorización es distinta de la licencia del código y no constituye una cesión general.
 
 &nbsp;
-Para conocer el alcance completo de la licencia aplicable al código fuente, consultar el archivo [LICENSE.md](./LICENSE.md).
+Las tipografías procedentes de Google Fonts y los demás componentes de terceros conservan sus derechos,
+licencias y atribuciones. La implementación actual utiliza tipografías del sistema, sin archivos
+tipográficos ni carga remota de Google Fonts. El alcance completo de los permisos y límites
+se encuentra en [LICENSE.md](./LICENSE.md).
