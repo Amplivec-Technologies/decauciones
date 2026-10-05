@@ -1,0 +1,118 @@
+name: Build and deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Require private repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! private=$(gh api "repos/$GITHUB_REPOSITORY" --jq '.private'); then
+            printf '%s\n' '::error::No se pudo consultar el repositorio. Revisar el error de la API y los permisos de GITHUB_TOKEN.'
+            exit 1
+          fi
+          if [[ "$private" != "true" ]]; then
+            printf '%s\n' "::error::El repositorio debe ser privado para DC-2. Valor recibido: private=$private. Revisar Settings > General > Change repository visibility."
+            exit 1
+          fi
+
+      - name: Require Actions publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! build_type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type'); then
+            printf '%s\n' '::error::No se pudo consultar Pages. Revisar el error de la API, los permisos y que Pages esté habilitado con un plan compatible: Pro para cuentas personales o Team para organizaciones.'
+            exit 1
+          fi
+          if [[ "$build_type" != "workflow" ]]; then
+            printf '%s\n' "::error::Pages debe usar GitHub Actions como origen. Valor recibido: build_type=$build_type. Seleccionar Settings > Pages > Build and deployment > Source > GitHub Actions."
+            exit 1
+          fi
+
+      - name: Require public Pages site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! public=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.public'); then
+            printf '%s\n' '::error::No se pudo consultar la visibilidad de Pages. Revisar el error de la API.'
+            exit 1
+          fi
+          if [[ "$public" != "true" ]]; then
+            printf '%s\n' "::error::El sitio de Pages debe ser público aunque el repositorio sea privado. Valor recibido: public=$public. Revisar la visibilidad del sitio en Settings > Pages."
+            exit 1
+          fi
+
+      - name: Require untracked distribution
+        run: |
+          tracked_files=$(git ls-files -- dist)
+          if [[ -n "$tracked_files" ]]; then
+            printf '%s\n' '::error::dist/ contiene archivos versionados. Debe generarse durante el build y quedar fuera de Git.'
+            printf '%s\n' "$tracked_files"
+            exit 1
+          fi
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Validate source
+        run: npm run check
+
+      - name: Build distribution
+        run: npm run build
+
+      - name: Validate final artifact
+        run: npm run validate:dist
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload distribution only
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+          retention-days: 1
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy validated artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

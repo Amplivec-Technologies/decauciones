@@ -1,0 +1,23 @@
+{
+  "name": "decauciones",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.14.0 <23"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "preview": "node scripts/serve.mjs --dist",
+    "check": "node scripts/check-source.mjs",
+    "build": "node scripts/build.mjs",
+    "validate:dist": "node scripts/validate-dist.mjs",
+    "verify": "npm run check && npm run build && npm run validate:dist"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "html-minifier-terser": "7.2.0",
+    "javascript-obfuscator": "5.9.0",
+    "parse5": "8.0.1"
+  }
+}
