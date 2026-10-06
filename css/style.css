@@ -1,5 +1,5 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--height-header) + var(--space-5)); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--height-header) + var(--space-5)); scroll-padding-bottom: var(--clearance-whatsapp); }
 body { margin: 0; font-family: var(--font-body); font-size: var(--font-size-base); line-height: 1.6; color: var(--color-text-primary); background: var(--color-background); -webkit-font-smoothing: antialiased; }
 [hidden] { display: none !important; }
 h1, h2, h3, h4, p { margin: 0; }
@@ -115,12 +115,18 @@ button:disabled { cursor: not-allowed; }
 .faq-list details[open] summary { padding-bottom: var(--space-3); }
 .faq-list details > div { padding: 0 var(--space-2) var(--space-5); font-size: var(--font-size-sm); color: var(--color-text-secondary); }
 .faq-list details[open] > div { animation: reveal var(--transition-reveal); }
-.site-footer { padding-block: var(--space-8); background: var(--color-neutral-100); }
+/* El espacio final permite leer y accionar los enlaces del footer por encima del botón. */
+.site-footer { padding-block: var(--space-8) var(--clearance-whatsapp); background: var(--color-neutral-100); }
 .footer-top { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); padding-bottom: var(--space-6); }
 .footer-nav { display: flex; flex-wrap: wrap; gap: var(--space-4); }
 .footer-nav a { text-decoration: none; }
 .footer-nav a, .footer-top .text-link { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
 .footer-bottom { border-top: 1px solid var(--color-border); padding-top: var(--space-5); text-align: center; font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+
+.whatsapp-float { position: fixed; right: calc(var(--gap-whatsapp) + env(safe-area-inset-right, 0px)); bottom: var(--bottom-whatsapp); z-index: var(--layer-floating); display: grid; place-items: center; width: var(--size-whatsapp); height: var(--size-whatsapp); border: 2px solid var(--color-white); border-radius: var(--radius-pill); background: var(--color-whatsapp); color: var(--color-text-on-dark); box-shadow: var(--shadow-menu); text-decoration: none; transition: background var(--transition-fast); }
+.whatsapp-float .bi { display: inline-flex; font-size: var(--icon-size-lg); line-height: 1; }
+.whatsapp-float:hover { background: var(--color-whatsapp-hover); }
+.whatsapp-float:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
 
 /* Los recursos provisionales reservan el espacio de las futuras piezas de diseño. */
 .visual-placeholder { position: relative; min-width: 0; margin: 0; border: 1px solid var(--color-border); border-radius: var(--radius-xl); overflow: hidden; background: var(--color-accent-50); color: var(--color-primary-900); }
@@ -151,6 +157,7 @@ button:disabled { cursor: not-allowed; }
 
 /* Los breakpoints se expresan en rem porque las media queries no admiten var(). */
 @media (min-width: 40rem) {
+  :root { --size-whatsapp: 3.5rem; --gap-whatsapp: var(--space-6); }
   .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .container { width: min(calc(100% - 2 * var(--space-8)), var(--width-page)); }
   .benefits-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
@@ -174,4 +181,7 @@ button:disabled { cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+@media print {
+  .whatsapp-float { display: none; }
 }

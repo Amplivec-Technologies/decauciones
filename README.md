@@ -18,6 +18,7 @@ Landing page y cotizador web de seguros de caución para alquileres residenciale
 - Diseño responsive para dispositivos móviles, tablets y escritorio.
 - Recursos visuales provisionales reemplazables y navegación móvil accesible.
 - Política de Privacidad y Términos de Uso con URLs independientes y enlaces en el footer compartido.
+- Botón flotante de WhatsApp en todas las páginas.
 
 ## Alcance actual
 
@@ -52,7 +53,7 @@ La existencia de los documentos legales y sus enlaces no habilita por sí misma 
 
 ## Arquitectura e integración
 
-- HTML semántico con `navbar.html` y `footer.html` como partials cargados mediante `data-include`.
+- HTML semántico con `navbar.html`, `footer.html` y `whatsapp.html` como partials cargados mediante `data-include`.
 - Tokens centralizados en `css/variables.css`; estilos globales, de cotización y de consultas separados.
 - Inicialización de navegación y partials de las páginas legales en `js/site.js`, sin cargar el cotizador ni modificar la inicialización de la landing.
 - Cálculo y validación de la caución independientes del DOM.
@@ -63,6 +64,12 @@ La existencia de los documentos legales y sus enlaces no habilita por sí misma 
 - No existe backend, API, CRM ni base de datos propios para recibir formularios, ni backups o logs de backend
   administrados por Amplivec. La infraestructura y los registros técnicos de los proveedores son externos.
 - Iconografía SVG propia en `img/icons.svg`, con colores tomados de CSS.
+- El enlace oficial de WhatsApp se mantiene en `partials/whatsapp.html`.
+  Su ícono usa la clase `bi bi-whatsapp` de Bootstrap Icons 1.10.5, cuya hoja de estilos y fuente
+  se cargan desde jsDelivr en las tres páginas.
+  El botón fijo usa estilos y tokens compartidos: 48 px con margen de 16 px en mobile y 56 px con
+  margen de 24 px desde 640 px, más las áreas seguras del dispositivo. El footer reserva espacio
+  inferior para que sus enlaces queden accesibles; el botón no ocupa espacio en el flujo del documento.
 
 ## Setup
 

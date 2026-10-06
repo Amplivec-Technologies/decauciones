@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { pages, partials, publicFiles } from "./build-config.mjs";
+import { externalStyles, pages, partials, publicFiles } from "./build-config.mjs";
 import { dist, listFiles } from "./files.mjs";
 import { assertPublicContent, attribute, parseHtml, walk } from "./public-content.mjs";
 
@@ -59,7 +59,7 @@ export async function validateDist(directory = dist) {
       if (attribute(node, "data-include")) includes.push(attribute(node, "data-include"));
     });
     assert.deepEqual(scripts, [page.bundle], `${page.source}: bundle incorrecto.`);
-    assert.deepEqual(styles, [page.style], `${page.source}: CSS incorrecto.`);
+    assert.deepEqual(styles, [...externalStyles, page.style], `${page.source}: CSS incorrecto.`);
     assert.deepEqual(includes.sort(), [...partials].sort(), `${page.source}: partials incompletos.`);
   }
   return files;

@@ -9,7 +9,8 @@ export const pages = [
     styles: ["css/variables.css", "css/style.css", "css/legal.css"] },
 ];
 
-export const partials = ["partials/navbar.html", "partials/footer.html"];
+export const partials = ["partials/navbar.html", "partials/footer.html", "partials/whatsapp.html"];
+export const externalStyles = ["https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"];
 export const assets = ["img/icons.svg"];
 export const publicFiles = [...new Set([
   ...pages.flatMap((page) => [page.source, page.bundle, page.style]),

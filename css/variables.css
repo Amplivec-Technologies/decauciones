@@ -40,6 +40,8 @@
   --color-transparent: transparent;
   --color-button-accent: var(--color-accent-700);
   --color-button-accent-hover: #066055;
+  --color-whatsapp: #087c45;
+  --color-whatsapp-hover: #066638;
   --color-visual-paper: var(--color-white);
   --color-visual-ground: #d7e9e5;
   --color-visual-line: #8caaa4;
@@ -88,7 +90,12 @@
   --icon-size-lg: 2rem;
   --shadow-menu: 0 16px 40px var(--color-shadow-soft);
   --layer-header: 20;
+  --layer-floating: 10;
   --layer-skip: 30;
+  --size-whatsapp: 3rem;
+  --gap-whatsapp: var(--space-4);
+  --bottom-whatsapp: calc(var(--gap-whatsapp) + env(safe-area-inset-bottom, 0px));
+  --clearance-whatsapp: calc(var(--bottom-whatsapp) + var(--size-whatsapp) + var(--space-4));
   --aspect-hero-visual: 2.2;
   --aspect-home-visual: 1.4;
   --aspect-agency-visual: 1.2;

@@ -5,7 +5,7 @@ import { build } from "esbuild";
 import { minify } from "html-minifier-terser";
 import JavaScriptObfuscator from "javascript-obfuscator";
 import { serialize } from "parse5";
-import { assets, browserTargets, htmlOptions, pages, partials } from "./build-config.mjs";
+import { assets, browserTargets, externalStyles, htmlOptions, pages, partials } from "./build-config.mjs";
 import obfuscationOptions from "./obfuscation.config.mjs";
 import { dist, readSource, root } from "./files.mjs";
 import { assertPublicContent, attribute, parseHtml, walk } from "./public-content.mjs";
@@ -67,7 +67,7 @@ export async function buildSite() {
         if (node.tagName === "script") scripts.push(node);
       });
       const actualStyles = styles.map((node) => attribute(node, "href"));
-      if (JSON.stringify(actualStyles) !== JSON.stringify(page.styles) ||
+      if (JSON.stringify(actualStyles) !== JSON.stringify([...externalStyles, ...page.styles]) ||
           styles.some((node) => node.attrs.some((attr) => !["rel", "href"].includes(attr.name)))) {
         throw new Error(`${page.source}: actualizar configuración del bundle CSS (orden/atributos).`);
       }
@@ -76,8 +76,10 @@ export async function buildSite() {
         throw new Error(`${page.source}: entrada JavaScript inesperada.`);
       }
       scripts[0].attrs.find((attr) => attr.name === "src").value = page.bundle;
-      styles[0].attrs.find((attr) => attr.name === "href").value = page.style;
-      for (const style of styles.slice(1)) {
+      // Las hojas externas se conservan como enlaces; solo se agrupa el CSS local.
+      const localStyles = styles.filter((node) => !externalStyles.includes(attribute(node, "href")));
+      localStyles[0].attrs.find((attr) => attr.name === "href").value = page.style;
+      for (const style of localStyles.slice(1)) {
         style.parentNode.childNodes = style.parentNode.childNodes.filter((node) => node !== style);
       }
       await emit(page.source, await minify(serialize(document), htmlOptions));
