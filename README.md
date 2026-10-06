@@ -71,6 +71,29 @@ La existencia de los documentos legales y sus enlaces no habilita por sí misma 
   margen de 24 px desde 640 px, más las áreas seguras del dispositivo. El footer reserva espacio
   inferior para que sus enlaces queden accesibles; el botón no ocupa espacio en el flujo del documento.
 
+## Skills de Amplivec
+
+`.opencode` incorpora como submódulo Git las skills compartidas de
+[Amplivec Technologies](https://github.com/Amplivec-Technologies/amplivec-skills).
+El repositorio principal conserva en `.gitmodules` la URL del submódulo y fija la versión utilizada;
+los archivos de las skills no se duplican manualmente en deCauciones.
+
+Para una clonación nueva:
+
+```bash
+git clone --recurse-submodules <repositorio>
+```
+
+Para inicializar las skills en un repositorio ya clonado o recuperar la versión fijada después de actualizarlo:
+
+```bash
+git submodule update --init --recursive
+```
+
+Los estándares aplicables se encuentran en `.opencode/skills`. En este proyecto se utilizan como referencia
+principalmente las convenciones de codificación para HTML, CSS y JavaScript, preservando la arquitectura estática,
+el comportamiento funcional y la identidad visual existentes.
+
 ## Setup
 
 &nbsp;

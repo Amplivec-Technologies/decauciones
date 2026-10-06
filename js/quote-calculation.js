@@ -49,14 +49,12 @@ export function calculateQuote(values, config = PRODUCT_CONFIG) {
 	const premiumCents = multiplyAndRound(values.rentCents, numerator, denominator);
 	const discountedPremiumCents = multiplyAndRound(premiumCents, 100 - discountPercent, 100);
 
-	const quote = {
-		premiumCents: premiumCents,
-		discountedPremiumCents: discountedPremiumCents,
+	return {
+		premiumCents,
+		discountedPremiumCents,
 		paymentSavingsCents: premiumCents - discountedPremiumCents,
 		paymentDiscountPercent: discountPercent,
 		durationMonths: values.durationMonths,
 		inputs: { ...values },
 	};
-
-	return quote;
 }

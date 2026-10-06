@@ -57,11 +57,9 @@ export function validateQuote(raw) {
 
 	const errors = validateQuoteValues(values);
 
-	const validation = {
+	return {
 		valid: Object.keys(errors).length === 0,
-		values: values,
-		errors: errors,
+		values,
+		errors,
 	};
-
-	return validation;
 }

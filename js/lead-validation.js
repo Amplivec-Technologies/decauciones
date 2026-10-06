@@ -35,17 +35,17 @@ export function validateLead(raw, audience, requireConsent = false) {
 	};
 
 	if (audience === "tenant") {
-		const dni = typeof raw.dni === "string" ? raw.dni.trim() : "";
-		const digits = dni.replaceAll(".", "");
-		const hasValidFormat = /^\d+$/.test(dni) || /^\d{1,3}(?:\.\d{3}){1,2}$/.test(dni);
+		const nationalId = typeof raw.dni === "string" ? raw.dni.trim() : "";
+		const nationalIdDigits = nationalId.replaceAll(".", "");
+		const hasValidFormat = /^\d+$/.test(nationalId) || /^\d{1,3}(?:\.\d{3}){1,2}$/.test(nationalId);
 
-		if (!hasValidFormat || digits.length < limits.dniMinDigits || digits.length > limits.dniMaxDigits) {
+		if (!hasValidFormat || nationalIdDigits.length < limits.nationalIdMinDigits || nationalIdDigits.length > limits.nationalIdMaxDigits) {
 			errors.dni = "Ingresá un DNI válido, con o sin puntos.";
-		} else if (/^0+$/.test(digits)) {
+		} else if (/^0+$/.test(nationalIdDigits)) {
 			errors.dni = "Ingresá un DNI válido.";
 		}
 
-		values.dni = digits;
+		values.dni = nationalIdDigits;
 	} else if (audience !== "agency") {
 		throw new RangeError("El tipo de consulta no es válido.");
 	}

@@ -1,33 +1,50 @@
 // Lista positiva: agregar archivos públicos requiere una decisión explícita.
 // Las rutas relativas funcionan tanto en /decauciones/ como en un dominio propio.
+
 export const pages = [
-  { source: "index.html", script: "js/main.js", bundle: "js/app.min.js", style: "css/app.min.css",
-    styles: ["css/variables.css", "css/style.css", "css/quote.css", "css/leads.css"] },
-  { source: "politica-de-privacidad.html", script: "js/site.js", bundle: "js/site.min.js", style: "css/legal.min.css",
-    styles: ["css/variables.css", "css/style.css", "css/legal.css"] },
-  { source: "terminos-de-uso.html", script: "js/site.js", bundle: "js/site.min.js", style: "css/legal.min.css",
-    styles: ["css/variables.css", "css/style.css", "css/legal.css"] },
+	{
+		source: "index.html",
+		script: "js/main.js",
+		bundle: "js/app.min.js",
+		style: "css/app.min.css",
+		styles: ["css/variables.css", "css/style.css", "css/quote.css", "css/leads.css"],
+	},
+	{
+		source: "politica-de-privacidad.html",
+		script: "js/site.js",
+		bundle: "js/site.min.js",
+		style: "css/legal.min.css",
+		styles: ["css/variables.css", "css/style.css", "css/legal.css"],
+	},
+	{
+		source: "terminos-de-uso.html",
+		script: "js/site.js",
+		bundle: "js/site.min.js",
+		style: "css/legal.min.css",
+		styles: ["css/variables.css", "css/style.css", "css/legal.css"],
+	},
 ];
 
 export const partials = ["partials/navbar.html", "partials/footer.html", "partials/whatsapp.html"];
 export const externalStyles = ["https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"];
 export const assets = ["img/icons.svg"];
+
 export const publicFiles = [...new Set([
-  ...pages.flatMap((page) => [page.source, page.bundle, page.style]),
-  ...partials,
-  ...assets,
+	...pages.flatMap((page) => [page.source, page.bundle, page.style]),
+	...partials,
+	...assets,
 ])].sort();
 
 export const htmlOptions = {
-  collapseWhitespace: true,
-  conservativeCollapse: true, // Mantener espacios entre elementos inline.
-  removeComments: true,
-  removeAttributeQuotes: false,
-  removeOptionalTags: false,
-  removeEmptyAttributes: false,
-  removeRedundantAttributes: false,
-  minifyCSS: false,
-  minifyJS: false,
+	collapseWhitespace: true,
+	conservativeCollapse: true, // Mantener espacios entre elementos inline.
+	removeComments: true,
+	removeAttributeQuotes: false,
+	removeOptionalTags: false,
+	removeEmptyAttributes: false,
+	removeRedundantAttributes: false,
+	minifyCSS: false,
+	minifyJS: false,
 };
 
 export const browserTargets = ["chrome90", "firefox90", "safari15"];

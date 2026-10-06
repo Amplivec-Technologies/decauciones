@@ -5,8 +5,8 @@ export const LEAD_CONFIG = Object.freeze({
 	requestTimeoutMs: 12000,
 	validation: Object.freeze({
 		nameMaxLength: 120,
-		dniMinDigits: 6,
-		dniMaxDigits: 9,
+		nationalIdMinDigits: 6,
+		nationalIdMaxDigits: 9,
 		phoneMinDigits: 10,
 		phoneMaxDigits: 15,
 		emailMaxLength: 254,

@@ -54,6 +54,7 @@ export function initLeads() {
 
 	document.querySelectorAll("[data-lead-form]").forEach((form) => {
 		const audience = form.dataset.leadForm;
+
 		const state = {
 			audience,
 			form,
@@ -96,6 +97,10 @@ export function initLeads() {
 			state.send.disabled = !available || missingQuote || !!state.controller || state.received;
 		}
 
+		function getValidation() {
+			return validateLead(Object.fromEntries(new FormData(form)), audience, available);
+		}
+
 		state.updateSendState = updateSendState;
 		state.fields.disabled = false;
 		updateSendState();
@@ -110,7 +115,7 @@ export function initLeads() {
 				return;
 			}
 
-			const validation = validateLead(Object.fromEntries(new FormData(form)), audience, available);
+			const validation = getValidation();
 			showError(state, event.target.name, validation.errors[event.target.name]);
 		});
 
@@ -123,7 +128,7 @@ export function initLeads() {
 			updateSendState();
 
 			if (event.target.getAttribute("aria-invalid") === "true") {
-				const validation = validateLead(Object.fromEntries(new FormData(form)), audience, available);
+				const validation = getValidation();
 				showError(state, event.target.name, validation.errors[event.target.name]);
 			}
 		});
