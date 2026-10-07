@@ -169,7 +169,8 @@
                 </svg>
               </button>
             </div>
-            <form id="tenant-lead-form" data-lead-form="tenant" novalidate>
+            <form id="tenant-lead-form" data-lead-form="tenant" action="https://formspree.io/f/mjyggrqg"
+              method="POST" novalidate>
               <fieldset class="form-fields" disabled>
                 <legend class="visually-hidden">
                   Datos personales para continuar.
@@ -201,9 +202,13 @@
                     <p class="field-error" id="tenant-email-error" data-error-for="email" hidden></p>
                   </div>
                 </div>
-                <div class="lead-consent" data-lead-consent hidden>
-                  <label><input name="consent" type="checkbox"><span data-consent-copy></span></label>
-                  <a data-privacy-link>Política de privacidad</a>
+                <div class="lead-consent">
+                  <label>
+                    <input name="consent" type="checkbox" aria-describedby="tenant-consent-error" required>
+                    <span>Leí los <a href="terminos-de-uso.html" target="_blank"
+                        rel="noopener noreferrer">términos de uso</a> y <a href="politica-de-privacidad.html"
+                        target="_blank" rel="noopener noreferrer">políticas de privacidad</a></span>
+                  </label>
                   <p class="field-error" id="tenant-consent-error" data-error-for="consent" hidden></p>
                 </div>
                 <div class="form-actions">
@@ -484,7 +489,8 @@
               </svg>
             </button>
           </div>
-          <form id="agency-lead-form" data-lead-form="agency" novalidate aria-describedby="agency-availability">
+          <form id="agency-lead-form" data-lead-form="agency" action="https://formspree.io/f/xaeqqjgo"
+            method="POST" novalidate>
             <fieldset class="form-fields" disabled>
               <legend class="visually-hidden">
                 Datos de contacto profesional.
@@ -510,9 +516,13 @@
                   <p class="field-error" id="agency-email-error" data-error-for="email" hidden></p>
                 </div>
               </div>
-              <div class="lead-consent" data-lead-consent hidden>
-                <label><input name="consent" type="checkbox"><span data-consent-copy></span></label>
-                <a data-privacy-link>Política de privacidad</a>
+              <div class="lead-consent">
+                <label>
+                  <input name="consent" type="checkbox" aria-describedby="agency-consent-error" required>
+                  <span>Leí los <a href="terminos-de-uso.html" target="_blank"
+                      rel="noopener noreferrer">términos de uso</a> y <a href="politica-de-privacidad.html"
+                      target="_blank" rel="noopener noreferrer">políticas de privacidad</a></span>
+                </label>
                 <p class="field-error" id="agency-consent-error" data-error-for="consent" hidden></p>
               </div>
               <div class="form-actions">

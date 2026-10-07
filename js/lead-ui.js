@@ -4,7 +4,6 @@ import { isLeadSubmissionAvailable, submitLead } from "./lead-service.js";
 
 export function initLeads() {
 	let currentQuote = null;
-	const available = isLeadSubmissionAvailable();
 	const interestButton = document.querySelector("#interest-button");
 	const agencyButton = document.querySelector("#agency-interest-button");
 	const states = new Map();
@@ -53,6 +52,8 @@ export function initLeads() {
 	}
 
 	document.querySelectorAll("[data-lead-form]").forEach((form) => {
+		const endpoint = form.getAttribute("action")?.trim() ? form.action : "";
+		const available = isLeadSubmissionAvailable(endpoint);
 		const audience = form.dataset.leadForm;
 
 		const state = {
@@ -74,23 +75,8 @@ export function initLeads() {
 			? ["fullName", "dni", "phone", "email", "consent"]
 			: ["fullName", "phone", "email", "consent"];
 
-		const consent = form.querySelector("[data-lead-consent]");
-		const availability = document.querySelector(`[data-lead-availability="${audience}"]`);
-		const consentInput = form.elements.namedItem("consent");
-		consentInput.setAttribute("aria-describedby", `${audience}-consent-error`);
 		form.elements.namedItem("fullName").maxLength = LEAD_CONFIG.validation.nameMaxLength;
 		form.elements.namedItem("email").maxLength = LEAD_CONFIG.validation.emailMaxLength;
-
-		if (available) {
-			if (availability) {
-				availability.textContent = "Tus datos se utilizarán para responder esta consulta.";
-			}
-
-			consent.hidden = false;
-			consentInput.required = true;
-			form.querySelector("[data-consent-copy]").textContent = LEAD_CONFIG.consentText;
-			form.querySelector("[data-privacy-link]").href = LEAD_CONFIG.privacyUrl;
-		}
 
 		function updateSendState() {
 			const missingQuote = audience === "tenant" && !currentQuote;
@@ -179,7 +165,7 @@ export function initLeads() {
 			updateSendState();
 
 			try {
-				const receipt = await submitLead(raw, audience, currentQuote, controller.signal);
+				const receipt = await submitLead(endpoint, raw, audience, currentQuote, controller.signal);
 
 				if (state.controller !== controller) {
 					return;

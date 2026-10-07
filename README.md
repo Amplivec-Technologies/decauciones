@@ -36,7 +36,7 @@ Los importes se calculan en centavos con `BigInt`, sin tope comercial de monto, 
 
 &nbsp;
 Expensas, provincia y ambientes se solicitan en el formulario y se mantienen en memoria junto con la cotización.
-El servicio de envío contempla asociarlos a la consulta del interesado cuando se habilite la recepción.
+El servicio de envío los adjunta a la consulta del interesado al enviar sus datos de contacto.
 Estos datos no modifican el costo de la caución ni el descuento.
 Las categorías de ambientes son 1, 2, 3, 4 y 5 o más, sin un máximo de cantidad.
 Los seguros de incendio y hogar integral son opcionales y sus precios no se suman a esta cotización.
@@ -47,9 +47,10 @@ Las fórmulas, coeficientes, coberturas y demás parámetros susceptibles de mod
 No existe simulación de aprobación crediticia o contratación.
 El CTA “Me interesa” permite completar nombre y apellido, DNI, celular y email luego de conocer el precio.
 El formulario profesional solicita nombre y apellido, celular y email.
-Actualmente los envíos están deshabilitados: `endpoint`, `privacyUrl` y `consentText` tienen valor `null`
-en `js/config/leads.js`. Completar los formularios no transmite sus datos ni los guarda de forma persistente.
-La existencia de los documentos legales y sus enlaces no habilita por sí misma el envío.
+Ambos formularios envían las consultas a Formspree mediante POST, con sus endpoints declarados
+en los atributos `action` de `index.html`. JavaScript obtiene cada URL mediante `form.action`.
+El envío requiere marcar “Leí los términos de uso y políticas de privacidad”, con enlaces a ambos documentos.
+Los datos se transmiten únicamente al enviar el formulario y no se guardan en el almacenamiento local del navegador.
 
 ## Arquitectura e integración
 
@@ -59,8 +60,10 @@ La existencia de los documentos legales y sus enlaces no habilita por sí misma 
 - Cálculo y validación de la caución independientes del DOM.
 - Validación y servicio de consultas separados en `js/lead-validation.js` y `js/lead-service.js`.
 - Configuración de consultas en `js/config/leads.js`, sin credenciales en el frontend.
-- Formspree es el proveedor definido para recibir formularios, almacenar las solicitudes y remitir notificaciones
-  a la casilla receptora. La integración no está habilitada en la configuración actual.
+- Formspree es el proveedor definido para recibir formularios, almacenar las solicitudes y remitir notificaciones a la casilla receptora.
+  Los datos de contacto y de cotización se envían como campos planos con nombres y valores legibles en español:
+  importes en pesos argentinos, duración en meses y nombre completo de la provincia.
+  Se conserva el campo especial `email` para que Carolina pueda responder directamente al interesado desde la notificación.
 - No existe backend, API, CRM ni base de datos propios para recibir formularios, ni backups o logs de backend
   administrados por Amplivec. La infraestructura y los registros técnicos de los proveedores son externos.
 - Iconografía SVG propia en `img/icons.svg`, con colores tomados de CSS.
@@ -155,9 +158,11 @@ que no restringe su acceso por URL.
 
 ### Configuración y mantenimiento documental
 
-`js/config/leads.js` conserva `endpoint`, `privacyUrl` y `consentText` sin configurar.
-La página de privacidad ya existe en `politica-de-privacidad.html`; el flujo de autorización
-de contacto de los formularios depende de esa configuración para habilitarse.
+`js/config/leads.js` define el tiempo máximo de espera de la solicitud y las reglas de validación.
+Si cambia un endpoint, debe actualizarse el atributo `action` del formulario correspondiente en `index.html`;
+las URLs no se duplican en la configuración de JavaScript.
+El texto de consentimiento y los enlaces a `terminos-de-uso.html` y `politica-de-privacidad.html`
+se definen en el HTML de cada formulario; la validación exige marcar el checkbox antes de enviar.
 
 Las futuras revisiones deben reflejar los cambios efectivos en la recepción, los accesos,
 los proveedores y el tratamiento de datos, indicando su fecha y comunicando los cambios relevantes.

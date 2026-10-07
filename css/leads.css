@@ -59,8 +59,8 @@
 }
 
 .lead-consent a {
-	display: inline-block;
-	padding-block: var(--space-3);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
 }
 
 .lead-panel>.fine-print {

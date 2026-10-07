@@ -51,7 +51,7 @@ export function validateLead(raw, audience, requireConsent = false) {
 	}
 
 	if (requireConsent && !values.consent) {
-		errors.consent = "Leé y aceptá la autorización de contacto para enviar la consulta.";
+		errors.consent = "Confirmá que leíste los términos de uso y las políticas de privacidad para enviar la consulta.";
 	}
 
 	return { valid: Object.keys(errors).length === 0, values, errors };

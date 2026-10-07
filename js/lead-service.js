@@ -1,4 +1,7 @@
 import { LEAD_CONFIG } from "./config/leads.js";
+import { PRODUCT_CONFIG } from "./config/product.js";
+import { PROVINCES } from "./config/provinces.js";
+import { formatCurrency } from "./currency.js";
 import { calculateQuote } from "./quote-calculation.js";
 import { validateLead } from "./lead-validation.js";
 
@@ -19,27 +22,29 @@ function isWebDestination(value) {
 	}
 }
 
-export function isLeadSubmissionAvailable(config = LEAD_CONFIG) {
-	return isWebDestination(config.endpoint) && isWebDestination(config.privacyUrl) &&
-		typeof config.consentText === "string" && config.consentText.trim().length > 0;
+export function isLeadSubmissionAvailable(endpoint) {
+	return isWebDestination(endpoint);
 }
 
 export function serializeQuote(quote) {
 	const checkedQuote = calculateQuote(quote.inputs);
+	const province = PROVINCES.find((item) => item.code === checkedQuote.inputs.province);
+	const rooms = PRODUCT_CONFIG.roomCategories.find((category) => category.value === checkedQuote.inputs.rooms);
+	const cashPaymentLabel = `Pago de contado (${checkedQuote.paymentDiscountPercent}% de descuento)`;
 
 	return {
-		rentCents: checkedQuote.inputs.rentCents.toString(),
-		expensesCents: checkedQuote.inputs.expensesCents.toString(),
-		durationMonths: checkedQuote.durationMonths,
-		province: checkedQuote.inputs.province,
-		rooms: checkedQuote.inputs.rooms,
-		premiumCents: checkedQuote.premiumCents.toString(),
-		discountedPremiumCents: checkedQuote.discountedPremiumCents.toString(),
+		"Alquiler mensual": formatCurrency(checkedQuote.inputs.rentCents),
+		"Expensas mensuales": formatCurrency(checkedQuote.inputs.expensesCents),
+		"Duración del contrato": `${checkedQuote.durationMonths} meses`,
+		"Provincia / ubicación": province.name,
+		"Ambientes": rooms.label,
+		"Costo total de la caución": formatCurrency(checkedQuote.premiumCents),
+		[cashPaymentLabel]: formatCurrency(checkedQuote.discountedPremiumCents),
 	};
 }
 
-export async function submitLead(raw, audience, quote, signal, config = LEAD_CONFIG) {
-	if (!isLeadSubmissionAvailable(config)) {
+export async function submitLead(endpoint, raw, audience, quote, signal, config = LEAD_CONFIG) {
+	if (!isLeadSubmissionAvailable(endpoint)) {
 		return { status: "unavailable" };
 	}
 
@@ -54,10 +59,13 @@ export async function submitLead(raw, audience, quote, signal, config = LEAD_CON
 	}
 
 	const payload = {
-		schemaVersion: 1,
-		audience,
-		contact: validation.values,
-		quote: audience === "tenant" ? serializeQuote(quote) : null,
+		"Tipo de consulta": audience === "tenant" ? "Inquilino" : "Inmobiliaria / profesional",
+		"Nombre y apellido": validation.values.fullName,
+		...(audience === "tenant" ? { "DNI": validation.values.dni } : {}),
+		"Celular": validation.values.phone,
+		email: validation.values.email,
+		"Lectura de términos de uso y políticas de privacidad": "Sí",
+		...(audience === "tenant" ? serializeQuote(quote) : {}),
 	};
 
 	const controller = new AbortController();
@@ -72,9 +80,9 @@ export async function submitLead(raw, audience, quote, signal, config = LEAD_CON
 	const timeout = setTimeout(abortRequest, config.requestTimeoutMs);
 
 	try {
-		const response = await fetch(config.endpoint, {
+		const response = await fetch(endpoint, {
 			method: "POST",
-			headers: { "Content-Type": "application/json" },
+			headers: { "Content-Type": "application/json", "Accept": "application/json" },
 			credentials: "omit",
 			cache: "no-store",
 			referrerPolicy: "no-referrer",
@@ -86,13 +94,7 @@ export async function submitLead(raw, audience, quote, signal, config = LEAD_CON
 			throw new Error("No se confirmó la recepción de la consulta. Intentá nuevamente.");
 		}
 
-		const receipt = await response.json();
-
-		if (receipt?.received !== true || typeof receipt.reference !== "string" || !receipt.reference.trim()) {
-			throw new Error("No se confirmó la recepción de la consulta. Intentá nuevamente.");
-		}
-
-		return { status: "received", reference: receipt.reference };
+		return { status: "received" };
 	} finally {
 		clearTimeout(timeout);
 		signal?.removeEventListener("abort", abortRequest);
