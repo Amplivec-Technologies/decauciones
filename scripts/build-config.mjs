@@ -26,8 +26,26 @@ export const pages = [
 ];
 
 export const partials = ["partials/navbar.html", "partials/footer.html", "partials/whatsapp.html"];
-export const externalStyles = ["https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"];
-export const assets = ["img/icons.svg"];
+export const externalStyles = [
+	"https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css",
+	"https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap",
+];
+export const assets = [
+	"fonts/creato-display-black.otf",
+	"fonts/creato-display-bold.otf",
+	"fonts/creato-display-medium.otf",
+	"fonts/creato-display-regular.otf",
+	"fonts/creato-license.txt",
+	"img/brand/logo-color.svg",
+	"img/brand/logo-white.svg",
+	"img/content/hero-caucion.jpg",
+	"img/content/home-coverage.jpg",
+	"img/content/real-estate-agencies.jpg",
+	"img/favicon/apple-touch-icon.png",
+	"img/favicon/favicon.ico",
+	"img/favicon/favicon.svg",
+	"img/icons.svg",
+];
 
 export const publicFiles = [...new Set([
 	...pages.flatMap((page) => [page.source, page.bundle, page.style]),

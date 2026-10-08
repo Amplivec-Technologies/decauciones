@@ -7,7 +7,7 @@ import JavaScriptObfuscator from "javascript-obfuscator";
 import { serialize } from "parse5";
 import { assets, browserTargets, externalStyles, htmlOptions, pages, partials } from "./build-config.mjs";
 import obfuscationOptions from "./obfuscation.config.mjs";
-import { dist, readSource, root } from "./files.mjs";
+import { dist, isTextFile, readSource, readSourceBuffer, root } from "./files.mjs";
 import { assertPublicContent, attribute, parseHtml, walk } from "./public-content.mjs";
 import { validateDist } from "./validate-dist.mjs";
 
@@ -77,6 +77,7 @@ export async function buildSite() {
 
 			if (!generated.has(page.style)) {
 				const css = await bundle({
+					external: ["../fonts/*"],
 					stdin: {
 						contents: page.styles.map((file) => `@import "./${file}";`).join("\n"),
 						loader: "css",
@@ -132,7 +133,11 @@ export async function buildSite() {
 		}
 
 		for (const file of assets) {
-			await emit(file, await readPublicSource(file));
+			if (isTextFile(file)) {
+				await emit(file, await readPublicSource(file));
+			} else {
+				await emit(file, await readSourceBuffer(file));
+			}
 		}
 
 		await validateDist();

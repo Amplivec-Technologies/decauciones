@@ -4,6 +4,11 @@ import { fileURLToPath } from "node:url";
 
 export const root = fileURLToPath(new URL("../", import.meta.url));
 export const dist = path.join(root, "dist");
+const textExtensions = new Set([".css", ".html", ".js", ".json", ".md", ".svg", ".txt"]);
+
+export function isTextFile(file) {
+	return textExtensions.has(path.extname(file).toLowerCase());
+}
 
 export async function listFiles(directory) {
 	const result = [];
@@ -37,7 +42,7 @@ export async function listFiles(directory) {
 	return result.sort();
 }
 
-export async function readSource(file) {
+export async function readSourceBuffer(file) {
 	const absolute = path.resolve(root, file);
 
 	if (!absolute.startsWith(root)) {
@@ -56,5 +61,9 @@ export async function readSource(file) {
 		}
 	}
 
-	return readFile(absolute, "utf8");
+	return readFile(absolute);
+}
+
+export async function readSource(file) {
+	return (await readSourceBuffer(file)).toString("utf8");
 }

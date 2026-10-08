@@ -101,8 +101,8 @@ Las tipografías procedentes de **Google Fonts** conservan el copyright y las li
 de sus respectivos titulares. Su procedencia no transfiere derechos a Maximiliano,
 Amplivec Technologies, Macarena Fernández / Pivota ni Carolina. Deben respetarse las condiciones
 y los avisos de cada familia tipográfica, sin presumir una licencia única para todo el catálogo.
-La implementación actual del sitio utiliza tipografías del sistema y no incorpora archivos
-tipográficos ni carga remota de Google Fonts; esta cláusula no implica que exista esa integración.
+La implementación utiliza **Creato Display**, distribuida con su aviso bajo la SIL Open Font License
+1.1, y carga **Libre Baskerville** desde Google Fonts bajo las condiciones de su titular.
 
 Cualquier biblioteca, componente, tipografía, imagen, marca u otro recurso no creado
 por Maximiliano queda **excluido de su afirmación de titularidad exclusiva** y sujeto

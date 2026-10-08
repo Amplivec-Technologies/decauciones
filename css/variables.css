@@ -1,51 +1,81 @@
+@font-face {
+	font-family: "Creato Display";
+	src: url("../fonts/creato-display-regular.otf") format("opentype");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Creato Display";
+	src: url("../fonts/creato-display-medium.otf") format("opentype");
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Creato Display";
+	src: url("../fonts/creato-display-bold.otf") format("opentype");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Creato Display";
+	src: url("../fonts/creato-display-black.otf") format("opentype");
+	font-weight: 900;
+	font-style: normal;
+	font-display: swap;
+}
+
 :root {
-	--color-primary-900: #102a43;
-	--color-primary-800: #173f5f;
-	--color-primary-700: #1f5673;
-	--color-accent-700: #087669;
-	--color-accent-600: #0faf9a;
-	--color-accent-500: #19c3ae;
-	--color-accent-100: #ddf7f2;
-	--color-accent-50: #f0faf7;
-	--color-sand-100: #f6f3ec;
-	--color-neutral-950: #111827;
-	--color-neutral-800: #1f2937;
-	--color-neutral-600: #4b5563;
-	--color-neutral-500: #667587;
-	--color-neutral-400: #9ca3af;
-	--color-neutral-200: #e5e7eb;
-	--color-neutral-100: #f3f6f8;
-	--color-neutral-50: #f8fafc;
+	--color-primary-900: #110439;
+	--color-primary-800: #241252;
+	--color-primary-700: #39256a;
+	--color-accent-700: #bb1167;
+	--color-accent-600: #d61772;
+	--color-accent-500: #fd2178;
+	--color-accent-100: #8aeeee;
+	--color-accent-50: #f7fcff;
+	--color-sand-100: #f7fcff;
+	--color-neutral-950: #110439;
+	--color-neutral-800: #2b2250;
+	--color-neutral-600: #5f5877;
+	--color-neutral-500: #746e89;
+	--color-neutral-400: #aaa6b7;
+	--color-neutral-200: #dedce5;
+	--color-neutral-100: #eeedf3;
+	--color-neutral-50: #f7fcff;
 	--color-white: #ffffff;
 	--color-success-700: #16794b;
 	--color-success-100: #e5f6ed;
-	--color-warning-700: #9a6700;
+	--color-warning-700: #805800;
 	--color-warning-100: #fff4d6;
-	--color-error-700: #b42318;
-	--color-error-100: #feeceb;
-	--color-text-primary: var(--color-neutral-950);
+	--color-error-700: #a90f5d;
+	--color-error-100: #fce7f1;
+	--color-text-primary: var(--color-primary-900);
 	--color-text-secondary: var(--color-neutral-600);
-	--color-text-on-dark: var(--color-white);
-	--color-text-muted-on-dark: #d1dee6;
-	--color-background: var(--color-white);
-	--color-background-subtle: var(--color-neutral-50);
+	--color-text-on-dark: var(--color-accent-50);
+	--color-text-muted-on-dark: #dcd7ec;
+	--color-background: var(--color-accent-50);
+	--color-background-subtle: #f0f5fa;
 	--color-surface: var(--color-white);
-	--color-border: var(--color-neutral-200);
-	--color-border-control: var(--color-neutral-500);
+	--color-border: rgb(17 4 57 / 12%);
+	--color-border-control: rgb(17 4 57 / 22%);
 	--color-focus: var(--color-primary-900);
 	--color-focus-on-dark: var(--color-accent-100);
-	--color-overlay-soft: rgb(16 42 67 / 8%);
-	--color-shadow-soft: rgb(16 42 67 / 12%);
-	--color-border-on-dark: rgb(255 255 255 / 22%);
+	--color-overlay-soft: rgb(17 4 57 / 6%);
+	--color-shadow-soft: rgb(17 4 57 / 14%);
+	--color-border-on-dark: rgb(247 252 255 / 22%);
 	--color-transparent: transparent;
 	--color-button-accent: var(--color-accent-700);
-	--color-button-accent-hover: #066055;
+	--color-button-accent-hover: var(--color-accent-500);
 	--color-whatsapp: #087c45;
 	--color-whatsapp-hover: #066638;
-	--color-visual-paper: var(--color-white);
-	--color-visual-ground: #d7e9e5;
-	--color-visual-line: #8caaa4;
-	--font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	--font-body: "Creato Display", "Helvetica Neue", Arial, sans-serif;
+	--font-secondary: "Libre Baskerville", Georgia, serif;
 	--font-size-xs: 0.75rem;
 	--font-size-micro: 0.6875rem;
 	--font-size-sm: 0.875rem;
@@ -53,8 +83,8 @@
 	--font-size-md: 1.125rem;
 	--font-size-lg: 1.25rem;
 	--font-size-xl: 1.5rem;
-	--font-size-h2: clamp(1.8rem, 3.5vw, 2.75rem);
-	--font-size-h1: clamp(2rem, 4vw, 3.35rem);
+	--font-size-h2: clamp(1.75rem, 3.5vw, 2.5rem);
+	--font-size-h1: clamp(2.25rem, 4.5vw, 3.5rem);
 	--font-size-price: clamp(2rem, 4.5vw, 3.25rem);
 	--font-size-discount-price: clamp(1.125rem, 2vw, 1.5rem);
 	--space-1: 0.25rem;
@@ -68,21 +98,24 @@
 	--space-12: 3rem;
 	--space-16: 4rem;
 	--space-20: 5rem;
-	--section-space: clamp(3.5rem, 7vw, 6rem);
+	--space-24: 6rem;
+	--space-32: 8rem;
+	--section-space: clamp(4rem, 8vw, 8rem);
 	--radius-sm: 0.5rem;
 	--radius-md: 0.75rem;
 	--radius-lg: 1.25rem;
 	--radius-xl: 1.5rem;
+	--radius-image: 2rem;
 	--radius-pill: 999px;
-	--shadow-card: 0 12px 40px var(--color-overlay-soft);
+	--shadow-card: 0 8px 24px var(--color-overlay-soft);
 	--shadow-control: 0 4px 12px var(--color-overlay-soft);
 	--width-page: 75rem;
 	--width-quote: 60rem;
-	--height-header: 4.5rem;
-	--height-control: 3rem;
-	--transition-fast: 160ms ease;
-	--transition-reveal: 220ms ease;
-	--width-reading: 38rem;
+	--height-header: 4.75rem;
+	--height-control: 3.25rem;
+	--transition-fast: 180ms ease-out;
+	--transition-reveal: 200ms ease-out;
+	--width-reading: 42rem;
 	--width-form: 42rem;
 	--height-touch: 2.75rem;
 	--icon-size: 1.5rem;
@@ -96,7 +129,7 @@
 	--gap-whatsapp: var(--space-4);
 	--bottom-whatsapp: calc(var(--gap-whatsapp) + env(safe-area-inset-bottom, 0px));
 	--clearance-whatsapp: calc(var(--bottom-whatsapp) + var(--size-whatsapp) + var(--space-4));
-	--aspect-hero-visual: 2.2;
-	--aspect-home-visual: 1.4;
-	--aspect-agency-visual: 1.2;
+	--aspect-hero-visual: 1;
+	--aspect-home-visual: 4 / 3;
+	--aspect-agency-visual: 4 / 3;
 }

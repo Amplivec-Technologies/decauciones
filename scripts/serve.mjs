@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { assets, pages, partials } from "./build-config.mjs";
-import { dist, listFiles, readSource, root } from "./files.mjs";
+import { dist, listFiles, readSourceBuffer, root } from "./files.mjs";
 import { validateDist } from "./validate-dist.mjs";
 
 const production = process.argv.includes("--dist");
@@ -38,7 +38,12 @@ const mimeTypes = {
 	".html": "text/html",
 	".js": "text/javascript",
 	".css": "text/css",
+	".ico": "image/x-icon",
+	".jpg": "image/jpeg",
 	".svg": "image/svg+xml",
+	".otf": "font/otf",
+	".png": "image/png",
+	".txt": "text/plain",
 };
 
 const server = createServer(async (request, response) => {
@@ -51,10 +56,10 @@ const server = createServer(async (request, response) => {
 			return;
 		}
 
-		const body = production ? await readFile(path.join(dist, file)) : await readSource(file);
+		const body = production ? await readFile(path.join(dist, file)) : await readSourceBuffer(file);
 
 		response.writeHead(200, {
-			"Content-Type": `${mimeTypes[path.extname(file)]}; charset=utf-8`,
+			"Content-Type": mimeTypes[path.extname(file)] ?? "application/octet-stream",
 			"Cache-Control": "no-store",
 			"X-Content-Type-Options": "nosniff",
 		});

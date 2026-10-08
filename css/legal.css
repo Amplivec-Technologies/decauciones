@@ -24,8 +24,8 @@
 	margin-block: var(--space-8);
 	padding: var(--space-5);
 	border: 1px solid var(--color-border);
-	border-radius: var(--radius-md);
-	background: var(--color-background-subtle);
+	border-radius: var(--radius-xl);
+	background: var(--color-white);
 }
 
 .legal-document h2 {
@@ -64,7 +64,7 @@
 
 .legal-document dt {
 	color: var(--color-primary-900);
-	font-weight: 650;
+	font-weight: 700;
 }
 
 .legal-document dd {

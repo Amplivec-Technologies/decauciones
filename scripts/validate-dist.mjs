@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { externalStyles, pages, partials, publicFiles } from "./build-config.mjs";
-import { dist, listFiles } from "./files.mjs";
+import { dist, isTextFile, listFiles } from "./files.mjs";
 import { assertPublicContent, attribute, parseHtml, walk } from "./public-content.mjs";
 
 export async function validateDist(directory = dist) {
@@ -36,8 +36,14 @@ export async function validateDist(directory = dist) {
 
 	for (const file of files) {
 		assert(!/\.map$/i.test(file), `Source map no permitido: ${file}`);
-		const content = await readFile(path.join(directory, file), "utf8");
-		assert(content.trim(), `Archivo vacío: ${file}`);
+		const buffer = await readFile(path.join(directory, file));
+		assert(buffer.length, `Archivo vacío: ${file}`);
+
+		if (!isTextFile(file)) {
+			continue;
+		}
+
+		const content = buffer.toString("utf8");
 		assertPublicContent(content, file);
 
 		if (file.endsWith(".html") || file.endsWith(".svg")) {

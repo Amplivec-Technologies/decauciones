@@ -16,7 +16,7 @@ Landing page y cotizador web de seguros de caución para alquileres residenciale
 - Sección y formulario específicos para inmobiliarias y profesionales.
 - Preguntas frecuentes.
 - Diseño responsive para dispositivos móviles, tablets y escritorio.
-- Recursos visuales provisionales reemplazables y navegación móvil accesible.
+- Identidad visual, recursos fotográficos y navegación móvil accesible.
 - Política de Privacidad y Términos de Uso con URLs independientes y enlaces en el footer compartido.
 - Botón flotante de WhatsApp en todas las páginas.
 
@@ -66,7 +66,9 @@ Los datos se transmiten únicamente al enviar el formulario y no se guardan en e
   Se conserva el campo especial `email` para que Carolina pueda responder directamente al interesado desde la notificación.
 - No existe backend, API, CRM ni base de datos propios para recibir formularios, ni backups o logs de backend
   administrados por Amplivec. La infraestructura y los registros técnicos de los proveedores son externos.
-- Iconografía SVG propia en `img/icons.svg`, con colores tomados de CSS.
+- Identidad de marca y fotografías en `img/brand` e `img/content`, con iconografía SVG propia en
+  `img/icons.svg` y colores tomados de CSS.
+- Creato Display se sirve localmente desde `fonts/`; Libre Baskerville se carga desde Google Fonts.
 - El enlace oficial de WhatsApp se mantiene en `partials/whatsapp.html`.
   Su ícono usa la clase `bi bi-whatsapp` de Bootstrap Icons 1.10.5, cuya hoja de estilos y fuente
   se cargan desde jsDelivr en las tres páginas.
@@ -199,7 +201,6 @@ con autorización permanente de uso, reproducción, publicación, adaptación, m
 dentro de deCauciones. Esa autorización es distinta de la licencia del código y no constituye una cesión general.
 
 &nbsp;
-Las tipografías procedentes de Google Fonts y los demás componentes de terceros conservan sus derechos,
-licencias y atribuciones. La implementación actual utiliza tipografías del sistema, sin archivos
-tipográficos ni carga remota de Google Fonts. El alcance completo de los permisos y límites
-se encuentra en [LICENSE.md](./LICENSE.md).
+Las tipografías y los demás componentes de terceros conservan sus derechos, licencias y atribuciones.
+La implementación utiliza Creato Display bajo la SIL Open Font License 1.1 y Libre Baskerville desde
+Google Fonts. El alcance completo de los permisos y límites se encuentra en [LICENSE.md](./LICENSE.md).
