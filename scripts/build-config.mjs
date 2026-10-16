@@ -25,7 +25,12 @@ export const pages = [
 	},
 ];
 
-export const partials = ["partials/navbar.html", "partials/footer.html", "partials/whatsapp.html"];
+export const partials = [
+	"partials/navbar.html",
+	"partials/footer.html",
+	"partials/feedback-dialog.html",
+	"partials/whatsapp.html",
+];
 export const externalStyles = [
 	"https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css",
 	"https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap",
