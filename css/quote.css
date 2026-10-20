@@ -1,11 +1,18 @@
 .quote-section {
+	position: relative;
+	overflow: hidden;
 	padding-block: var(--space-10) var(--space-16);
-	background: var(--color-accent-50);
+	background-color: var(--color-accent-50);
+	background-image: linear-gradient(rgb(247 252 255 / 84%), rgb(247 252 255 / 84%)),
+		url("../img/content/hero-caucion.jpg");
+	background-position: center;
+	background-size: cover;
 }
 
 .hero-grid {
+	position: relative;
 	display: grid;
-	grid-template-areas: "copy" "quote" "result" "visual";
+	grid-template-areas: "copy" "quote" "result";
 	gap: var(--space-6);
 	align-items: start;
 }
@@ -16,6 +23,8 @@
 
 .hero-copy .eyebrow {
 	margin-bottom: var(--space-3);
+	font-size: clamp(var(--font-size-lg), 2.2vw, var(--font-size-h2));
+	max-width: 24ch;
 }
 
 .heading-accent {
@@ -25,22 +34,12 @@
 	font-weight: 400;
 }
 
-.hero-visual {
-	grid-area: visual;
-	aspect-ratio: var(--aspect-hero-visual);
-	width: 100%;
-}
-
-.hero-visual img {
-	object-position: center;
-}
-
 .quote-card {
 	grid-area: quote;
 	min-width: 0;
 	border-radius: var(--radius-xl);
-	border: 1px solid var(--color-border);
-	background: var(--color-surface);
+	border: 1px solid var(--color-accent-700);
+	background: rgb(255 255 255 / 94%);
 	padding: var(--space-5);
 	box-shadow: var(--shadow-card);
 }
@@ -207,17 +206,18 @@
 	color: var(--color-primary-900);
 	cursor: pointer;
 	padding: var(--space-2) var(--space-1);
+	transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
 }
 
 .duration-option input:checked+label {
-	border-color: var(--color-primary-900);
+	border-color: var(--color-accent-700);
 	color: var(--color-text-on-dark);
-	background: var(--color-primary-900);
+	background: var(--color-accent-700);
 	font-weight: 500;
 }
 
 .duration-option input:focus-visible+label {
-	outline: 2px solid var(--color-focus);
+	outline: 2px solid var(--color-accent-700);
 	outline-offset: 2px;
 }
 
@@ -441,12 +441,12 @@
 
 	.hero-grid {
 		grid-template-columns: 0.9fr 1.1fr;
-		grid-template-areas: "copy quote" "visual quote" "result result";
+		grid-template-areas: "copy quote" "result result";
 		gap: var(--space-6) var(--space-12);
 	}
 
 	.hero-copy {
-		padding-top: var(--space-3);
+		align-self: center;
 	}
 
 }

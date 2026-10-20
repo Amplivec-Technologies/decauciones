@@ -71,7 +71,7 @@
 	--color-border-on-dark: rgb(247 252 255 / 22%);
 	--color-transparent: transparent;
 	--color-button-accent: var(--color-accent-700);
-	--color-button-accent-hover: var(--color-accent-500);
+	--color-button-accent-hover: var(--color-accent-100);
 	--color-whatsapp: #087c45;
 	--color-whatsapp-hover: #066638;
 	--font-body: "Creato Display", "Helvetica Neue", Arial, sans-serif;

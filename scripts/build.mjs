@@ -77,7 +77,7 @@ export async function buildSite() {
 
 			if (!generated.has(page.style)) {
 				const css = await bundle({
-					external: ["../fonts/*"],
+					external: ["../fonts/*", "../img/*"],
 					stdin: {
 						contents: page.styles.map((file) => `@import "./${file}";`).join("\n"),
 						loader: "css",
