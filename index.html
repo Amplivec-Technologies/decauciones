@@ -61,7 +61,7 @@
             <fieldset id="quote-fields" class="form-fields" disabled>
               <legend class="visually-hidden">
                 Datos del alquiler.
-                Todos los campos son obligatorios.
+                Las expensas son opcionales; los demás campos son obligatorios.
               </legend>
               <div class="money-grid">
                 <div class="field">
@@ -78,9 +78,8 @@
                   <div class="money-input">
                     <span aria-hidden="true">$</span>
                     <input id="expenses" name="expenses" type="text" inputmode="decimal" placeholder="Ej. 50.000"
-                      aria-describedby="expenses-hint expenses-error" required>
+                      aria-describedby="expenses-error">
                   </div>
-                  <p class="field-hint" id="expenses-hint">Si no pagás expensas, ingresá 0.</p>
                   <p class="field-error" id="expenses-error" hidden></p>
                 </div>
               </div>
@@ -162,7 +161,9 @@
                     <span>Tarjeta de crédito</span>
                   </div>
                   <p class="installments">Hasta <strong>12 cuotas</strong></p>
-                  <p class="payment-description">Con o sin interés según las condiciones disponibles.</p>
+                  <p class="payment-description">
+                    Sin interés con tarjeta de crédito de Banco Hipotecario, sujeto a condiciones vigentes.
+                  </p>
                 </div>
               </div>
             </section>
@@ -186,7 +187,7 @@
               <fieldset class="form-fields" disabled>
                 <legend class="visually-hidden">
                   Datos personales para continuar.
-                  Todos los campos son obligatorios.
+                  El DNI/CUIT es opcional; los demás campos son obligatorios.
                 </legend>
                 <div class="lead-fields">
                   <div class="field">
@@ -196,9 +197,9 @@
                     <p class="field-error" id="tenant-name-error" data-error-for="fullName" hidden></p>
                   </div>
                   <div class="field">
-                    <label for="tenant-dni">DNI</label>
+                    <label for="tenant-dni">DNI/CUIT <span class="label-unit">Opcional</span></label>
                     <input id="tenant-dni" name="dni" type="text" inputmode="numeric" autocomplete="off"
-                      aria-describedby="tenant-dni-hint tenant-dni-error" required>
+                      aria-describedby="tenant-dni-error">
                     <p class="field-error" id="tenant-dni-error" data-error-for="dni" hidden></p>
                   </div>
                   <div class="field">
@@ -263,7 +264,7 @@
             </svg>
             <div>
               <h3>Descuento sin tope de contado</h3>
-              <p>Hasta 12 cuotas abonando con tarjeta de crédito.</p>
+              <p>Hasta 12 cuotas sin interés con tarjeta de crédito de Banco Hipotecario.</p>
             </div>
           </li>
         </ul>
@@ -357,8 +358,11 @@
           <p>Además de la caución, opcionalmente podés sumar seguros de incendio y hogar.</p>
           <div class="complementary-coverages">
             <article>
-              <h3>Seguro de Incendio · Plan Alquiler Protegido</h3>
-              <p>Responsabilidad civil por incendio o explosión, con el propietario como beneficiario.</p>
+              <h3>Seguro de incendio al edificio · Plan Alquiler Protegido</h3>
+              <p>
+                Cubre incendio al edificio y responsabilidad civil por incendio o explosión, con el propietario como
+                beneficiario, según las condiciones de la póliza.
+              </p>
             </article>
             <article>
               <h3>Seguro de Hogar · Plan Alquiler Full</h3>
@@ -415,19 +419,25 @@
                 <svg class="icon" aria-hidden="true">
                   <use href="img/icons.svg#check"></use>
                 </svg>
-                Una alternativa de garantía para facilitar acuerdos.
+                Más operaciones concretadas con una alternativa que reemplaza el depósito en efectivo.
               </li>
               <li>
                 <svg class="icon" aria-hidden="true">
                   <use href="img/icons.svg#check"></use>
                 </svg>
-                Gestión digital para agilizar el trabajo de tu equipo.
+                Menor riesgo para propietarios, con respaldo ante incumplimientos hasta el límite asegurado.
               </li>
               <li>
                 <svg class="icon" aria-hidden="true">
                   <use href="img/icons.svg#check"></use>
                 </svg>
-                Más herramientas para una propuesta competitiva.
+                Evaluación crediticia ágil y posibilidad de incorporar avalistas.
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="img/icons.svg#check"></use>
+                </svg>
+                Proceso 100% digital con vigencias adaptables de 1, 2 o 3 años.
               </li>
             </ul>
             <button class="button button-light" id="agency-interest-button" type="button" aria-expanded="false"
@@ -437,6 +447,7 @@
                 <use href="img/icons.svg#arrow"></use>
               </svg>
             </button>
+            <p class="agency-cta-note">Transformá la forma de alquilar: más simple, más segura y más rápida.</p>
           </div>
           <figure class="content-visual agency-visual">
             <img src="img/content/real-estate-agencies.jpg" width="1000" height="1500"
@@ -458,7 +469,7 @@
             <fieldset class="form-fields" disabled>
               <legend class="visually-hidden">
                 Datos de contacto profesional.
-                Todos los campos son obligatorios.
+                El DNI/CUIT es opcional; los demás campos son obligatorios.
               </legend>
               <div class="lead-fields">
                 <div class="field">
@@ -466,6 +477,12 @@
                   <input id="agency-name" name="fullName" type="text" autocomplete="name"
                     aria-describedby="agency-name-error" required>
                   <p class="field-error" id="agency-name-error" data-error-for="fullName" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="agency-dni">DNI/CUIT <span class="label-unit">Opcional</span></label>
+                  <input id="agency-dni" name="dni" type="text" inputmode="numeric" autocomplete="off"
+                    aria-describedby="agency-dni-error">
+                  <p class="field-error" id="agency-dni-error" data-error-for="dni" hidden></p>
                 </div>
                 <div class="field">
                   <label for="agency-phone">Celular</label>
@@ -517,11 +534,27 @@
             </div>
           </details>
           <details>
+            <summary>¿Qué diferencia hay entre una caución y una fianza?</summary>
+            <div>
+              <p>
+                La fianza es una garantía personal: un tercero se compromete a responder si el inquilino incumple.
+                El seguro de caución es una póliza emitida por una aseguradora que protege al propietario frente a los
+                incumplimientos cubiertos.
+              </p>
+              <p>
+                Para el inquilino, la caución evita depender de una garantía propietaria, se gestiona de forma digital y
+                permite conocer de antemano su costo y alcance.
+                Para el propietario, ofrece el respaldo de una compañía aseguradora, sujeto a las sumas, límites y
+                condiciones de la póliza.
+              </p>
+            </div>
+          </details>
+          <details>
             <summary>¿Qué datos necesito para cotizar?</summary>
             <div>
               <p>
-                El monto mensual del alquiler y las expensas, la duración del contrato, la provincia y la cantidad de
-                ambientes.
+                El monto mensual del alquiler, la duración del contrato, la provincia y la cantidad de ambientes.
+                Las expensas son opcionales y se consideran iguales a $0 si dejás el campo vacío.
               </p>
             </div>
           </details>
@@ -552,10 +585,37 @@
             <summary>¿Puedo sumar un avalista?</summary>
             <div>
               <p>
-                La política documentada permite sumar ingresos de un avalista para alcanzar la relación requerida
-                entre alquiler e ingresos.
-                Tanto el inquilino como el avalista deben cumplir las condiciones de suscripción.
-                La evaluación la realiza el proceso de validación de la compañía.
+                Sí.
+                La relación entre el alquiler mensual y los ingresos evaluados no debe superar el 30%.
+                Si tus ingresos no alcanzan esa relación, podés incorporar un avalista con ingresos demostrables.
+              </p>
+              <p>
+                Para empleados en relación de dependencia, el alquiler no debe representar más del 30% de los ingresos
+                laborales mensuales verificables.
+                Para autónomos o monotributistas, el mismo límite se evalúa sobre los ingresos regulares demostrables de
+                la actividad y la situación fiscal informada.
+                Si se incorpora un avalista, sus ingresos se verifican con el criterio correspondiente a su categoría
+                laboral para respaldar la solicitud.
+                En todos los casos, la aseguradora valida por CUIT la situación financiera y determina la aprobación
+                definitiva según sus políticas de suscripción.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>¿Cómo funcionan los siniestros y las indemnizaciones?</summary>
+            <div>
+              <p>
+                Si ocurre un incumplimiento cubierto, el propietario o beneficiario debe denunciarlo ante Hipotecario
+                Seguros lo antes posible, por los canales indicados en la póliza, y presentar la información y
+                documentación solicitadas.
+              </p>
+              <p>
+                La aseguradora analiza la denuncia y, si corresponde, indemniza al beneficiario hasta las sumas y dentro
+                de los límites establecidos en la póliza.
+                Podés iniciar la gestión mediante el WhatsApp oficial +54 9 11 2362-8885, el portal de autogestión o el
+                0810-666-0066.
+                deCauciones puede orientarte, pero esa consulta no reemplaza la denuncia ante la aseguradora ni modifica
+                sus plazos.
               </p>
             </div>
           </details>
@@ -565,8 +625,8 @@
               <p>
                 Podés abonar en un único pago mediante transferencia, billetera virtual o efectivo y acceder a un 15%
                 de descuento sin tope.
-                También podés pagar con tarjeta de crédito en hasta 12 cuotas, con o sin interés según las
-                condiciones disponibles.
+                También podés pagar en hasta 12 cuotas sin interés con tarjeta de crédito de Banco Hipotecario, sujeto
+                a las condiciones vigentes.
               </p>
             </div>
           </details>

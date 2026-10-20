@@ -61,7 +61,7 @@ export async function submitLead(endpoint, raw, audience, quote, signal, config 
 	const payload = {
 		"Tipo de consulta": audience === "tenant" ? "Inquilino" : "Inmobiliaria / profesional",
 		"Nombre y apellido": validation.values.fullName,
-		...(audience === "tenant" ? { "DNI": validation.values.dni } : {}),
+		...(validation.values.dni ? { "DNI/CUIT": validation.values.dni } : {}),
 		"Celular": validation.values.phone,
 		email: validation.values.email,
 		"Lectura de términos de uso y políticas de privacidad": "Sí",

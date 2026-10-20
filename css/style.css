@@ -675,6 +675,13 @@ button:disabled {
 	width: 100%;
 }
 
+.agency-cta-note {
+	max-width: var(--width-reading);
+	margin-top: var(--space-3);
+	font-size: var(--font-size-sm);
+	color: var(--color-text-muted-on-dark);
+}
+
 .agency-copy :focus-visible {
 	outline-color: var(--color-focus-on-dark);
 }
@@ -841,6 +848,21 @@ button:disabled {
 	padding-top: var(--space-5);
 }
 
+.footer-regulatory {
+	max-width: var(--width-reading);
+	margin-bottom: var(--space-5);
+	font-size: var(--font-size-xs);
+	color: var(--color-text-muted-on-dark);
+}
+
+.footer-regulatory p+p {
+	margin-top: var(--space-1);
+}
+
+.footer-regulatory a {
+	color: var(--color-text-on-dark);
+}
+
 .feedback-dialog {
 	width: min(calc(100% - 2 * var(--space-8)), 24rem);
 	height: fit-content;
@@ -881,6 +903,15 @@ button:disabled {
 .feedback-dialog-icon .bi {
 	font-size: var(--icon-size);
 	line-height: 1;
+}
+
+.feedback-dialog[data-tone="error"] .feedback-dialog-icon {
+	color: var(--color-error-700);
+	background: var(--color-error-100);
+}
+
+.feedback-dialog[data-tone="info"] .feedback-dialog-icon {
+	background: var(--color-white);
 }
 
 .feedback-dialog h2 {

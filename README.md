@@ -25,12 +25,13 @@ Landing page y cotizador web de seguros de caución para alquileres residenciale
 &nbsp;
 El cotizador calcula localmente el costo total de la caución: alquiler mensual × factor de vigencia
 (0,66 para 12 meses, 1,30 para 24 meses y 1,98 para 36 meses). Estos factores incluyen todos los conceptos de la caución.
-El formulario solicita alquiler mensual, expensas mensuales, duración del contrato, provincia y cantidad de ambientes.
+El formulario solicita alquiler mensual, duración del contrato, provincia y cantidad de ambientes.
+Las expensas mensuales son opcionales y se consideran iguales a cero cuando el campo queda vacío.
 
 &nbsp;
 Debajo del costo base se muestra el pago de contado con un 15% de descuento sin tope
-por transferencia, billetera virtual o efectivo, y la alternativa de tarjeta de crédito
-en hasta 12 cuotas, con o sin interés según las condiciones disponibles.
+por transferencia, billetera virtual o efectivo, y la alternativa de hasta 12 cuotas sin interés
+con tarjeta de crédito de Banco Hipotecario, sujeta a las condiciones vigentes.
 El descuento se aplica sobre el costo total de la caución, sin modificar la fórmula base.
 Los importes se calculan en centavos con `BigInt`, sin tope comercial de monto, y se redondean al centavo más cercano.
 
@@ -45,8 +46,9 @@ Los seguros de incendio y hogar integral son opcionales y sus precios no se suma
 Las reglas del cotizador se basan en la documentación y especificaciones comerciales proporcionadas para el proyecto.
 Las fórmulas, coeficientes, coberturas y demás parámetros susceptibles de modificación deben mantenerse centralizados y evitar duplicarse entre componentes.
 No existe simulación de aprobación crediticia o contratación.
-El CTA “Me interesa” permite completar nombre y apellido, DNI, celular y email luego de conocer el precio.
-El formulario profesional solicita nombre y apellido, celular y email.
+El CTA “Me interesa” permite completar nombre y apellido, celular y email luego de conocer el precio.
+El formulario profesional solicita los mismos datos de contacto.
+El DNI/CUIT es opcional en ambos formularios.
 Ambos formularios envían las consultas a Formspree mediante POST, con sus endpoints declarados
 en los atributos `action` de `index.html`. JavaScript obtiene cada URL mediante `form.action`.
 El envío requiere marcar “Leí los términos de uso y políticas de privacidad”, con enlaces a ambos documentos.

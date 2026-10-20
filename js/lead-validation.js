@@ -1,5 +1,14 @@
 import { LEAD_CONFIG } from "./config/leads.js";
 
+function hasValidCuitCheckDigit(value) {
+	const weights = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2];
+	const sum = weights.reduce((total, weight, index) => total + Number(value[index]) * weight, 0);
+	const remainder = 11 - sum % 11;
+	const expectedDigit = remainder === 11 ? 0 : remainder === 10 ? 9 : remainder;
+
+	return Number(value[10]) === expectedDigit;
+}
+
 export function validateLead(raw, audience, requireConsent = false) {
 	const limits = LEAD_CONFIG.validation;
 	const errors = {};
@@ -34,21 +43,27 @@ export function validateLead(raw, audience, requireConsent = false) {
 		consent: raw.consent === "on",
 	};
 
-	if (audience === "tenant") {
-		const nationalId = typeof raw.dni === "string" ? raw.dni.trim() : "";
-		const nationalIdDigits = nationalId.replaceAll(".", "");
-		const hasValidFormat = /^\d+$/.test(nationalId) || /^\d{1,3}(?:\.\d{3}){1,2}$/.test(nationalId);
-
-		if (!hasValidFormat || nationalIdDigits.length < limits.nationalIdMinDigits || nationalIdDigits.length > limits.nationalIdMaxDigits) {
-			errors.dni = "Ingresá un DNI válido, con o sin puntos.";
-		} else if (/^0+$/.test(nationalIdDigits)) {
-			errors.dni = "Ingresá un DNI válido.";
-		}
-
-		values.dni = nationalIdDigits;
-	} else if (audience !== "agency") {
+	if (!["tenant", "agency"].includes(audience)) {
 		throw new RangeError("El tipo de consulta no es válido.");
 	}
+
+	const nationalId = typeof raw.dni === "string" ? raw.dni.trim() : "";
+	const nationalIdDigits = nationalId.replace(/[.\-]/g, "");
+
+	const hasValidFormat = /^\d{6,11}$/.test(nationalId) || /^\d{1,2}\.\d{3}\.\d{3}$/.test(nationalId) ||
+		/^\d{2}-\d{8}-\d$/.test(nationalId);
+
+	if (nationalId) {
+		if (!hasValidFormat || nationalIdDigits.length < limits.nationalIdMinDigits || nationalIdDigits.length > limits.nationalIdMaxDigits) {
+			errors.dni = "Ingresá un DNI o CUIT válido, con o sin puntos o guiones.";
+		} else if (/^0+$/.test(nationalIdDigits)) {
+			errors.dni = "Ingresá un DNI o CUIT válido.";
+		} else if (nationalIdDigits.length === 11 && !hasValidCuitCheckDigit(nationalIdDigits)) {
+			errors.dni = "Revisá el dígito verificador del CUIT.";
+		}
+	}
+
+	values.dni = nationalIdDigits;
 
 	if (requireConsent && !values.consent) {
 		errors.consent = "Confirmá que leíste los términos de uso y las políticas de privacidad para enviar la consulta.";

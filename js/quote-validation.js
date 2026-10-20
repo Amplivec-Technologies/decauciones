@@ -7,7 +7,7 @@ const provinceCodes = new Set(PROVINCES.map((province) => province.code));
 export function validateQuoteValues(values, config = PRODUCT_CONFIG) {
 	const errors = {};
 	const rentError = "Ingresá un alquiler mayor que 0. Usá coma para los centavos.";
-	const expensesError = "Ingresá las expensas o 0 si no pagás. Usá coma para los centavos.";
+	const expensesError = "Ingresá un importe de expensas válido. Usá coma para los centavos.";
 
 	if (typeof values.rentCents !== "bigint") {
 		errors.rent = rentError;
@@ -49,7 +49,9 @@ export function validateQuote(raw) {
 
 	const values = {
 		rentCents: parseMoneyToCents(raw.rent),
-		expensesCents: parseMoneyToCents(raw.expenses),
+		expensesCents: typeof raw.expenses === "string" && !raw.expenses.trim()
+			? 0n
+			: parseMoneyToCents(raw.expenses),
 		durationMonths: CONTRACT_TERMS.includes(duration) ? duration : null,
 		province: raw.province,
 		rooms: raw.rooms,

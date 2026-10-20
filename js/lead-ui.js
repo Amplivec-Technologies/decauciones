@@ -1,4 +1,5 @@
 import { LEAD_CONFIG } from "./config/leads.js";
+import { showFeedbackDialog } from "./feedback-dialog.js";
 import { validateLead } from "./lead-validation.js";
 import { isLeadSubmissionAvailable, submitLead } from "./lead-service.js";
 
@@ -71,9 +72,7 @@ export function initLeads() {
 
 		states.set(audience, state);
 
-		const fieldNames = audience === "tenant"
-			? ["fullName", "dni", "phone", "email", "consent"]
-			: ["fullName", "phone", "email", "consent"];
+		const fieldNames = ["fullName", "dni", "phone", "email", "consent"];
 
 		form.elements.namedItem("fullName").maxLength = LEAD_CONFIG.validation.nameMaxLength;
 		form.elements.namedItem("email").maxLength = LEAD_CONFIG.validation.emailMaxLength;
@@ -148,7 +147,13 @@ export function initLeads() {
 			}
 
 			if (!available) {
-				announce(state, "El envío no está habilitado. No enviamos ni guardamos tus datos.");
+				const message = "El envío no está habilitado. No enviamos ni guardamos tus datos.";
+				announce(state, "");
+
+				if (!showFeedbackDialog({ title: "No pudimos enviar la consulta", message, type: "error" })) {
+					announce(state, message, "error");
+				}
+
 				return;
 			}
 
@@ -174,13 +179,33 @@ export function initLeads() {
 				if (receipt.status === "received") {
 					form.reset();
 					state.received = true;
-					announce(state, "Recibimos tu consulta. Carolina continuará el contacto.", "success");
+					announce(state, "");
+
+					const dialogShown = showFeedbackDialog({
+						title: "Consulta enviada",
+						message: "Recibimos tus datos. Un asesor comercial se va a poner en contacto.",
+						type: "success",
+					});
+
+					if (!dialogShown) {
+						announce(state, "Recibimos tus datos. Un asesor comercial se va a poner en contacto.", "success");
+					}
 				} else {
-					announce(state, "El envío no está habilitado. No enviamos ni guardamos tus datos.");
+					const message = "El envío no está habilitado. No enviamos ni guardamos tus datos.";
+					announce(state, "");
+
+					if (!showFeedbackDialog({ title: "No pudimos enviar la consulta", message, type: "error" })) {
+						announce(state, message, "error");
+					}
 				}
 			} catch {
 				if (state.controller === controller) {
-					announce(state, "No pudimos confirmar el envío. Revisá tu conexión e intentá nuevamente.", "error");
+					const message = "No pudimos confirmar el envío. Revisá tu conexión e intentá nuevamente.";
+					announce(state, "");
+
+					if (!showFeedbackDialog({ title: "No pudimos enviar la consulta", message, type: "error" })) {
+						announce(state, message, "error");
+					}
 				}
 			} finally {
 				if (state.controller === controller) {
