@@ -56,7 +56,9 @@ Los datos se transmiten únicamente al enviar el formulario y no se guardan en e
 
 ## Arquitectura e integración
 
-- HTML semántico con `navbar.html`, `footer.html` y `whatsapp.html` como partials cargados mediante `data-include`.
+- HTML semántico con navbar, footer, diálogo y WhatsApp mantenidos como partials compartidos.
+  El build los incorpora al HTML de cada página antes de minificar: navegación y documentos legales
+  son descubribles sin JavaScript. `data-include` se utiliza únicamente al servir las fuentes en desarrollo.
 - Tokens centralizados en `css/variables.css`; estilos globales, de cotización y de consultas separados.
 - Inicialización de navegación y partials de las páginas legales en `js/site.js`, sin cargar el cotizador ni modificar la inicialización de la landing.
 - Cálculo y validación de la caución independientes del DOM.
@@ -136,8 +138,8 @@ no acredita su publicación ni una aprobación jurídica posterior.
 
 Comparten navbar, footer, tokens y estilos generales; `css/legal.css` define el layout documental.
 El footer muestra centrados el copyright con enlace a Amplivec Technologies, los Términos de Uso
-y la Política de Privacidad, separados por `|`. Las páginas legales conservan la directiva `noindex`,
-que no restringe su acceso por URL.
+y la Política de Privacidad, separados por `|`. Las tres páginas permiten la indexación y declaran
+su URL canónica en `https://decauciones.com.ar`.
 
 ### Operación, datos y accesos
 
@@ -176,6 +178,36 @@ técnicas que se le encarguen dentro del alcance documentado.
 `LICENSE.md` regula la licencia del código y distingue los derechos sobre recursos visuales
 y componentes de terceros. No se enlaza desde la web. Su inclusión en un alojamiento estático,
 si se publica el repositorio completo, depende de la configuración de despliegue.
+
+## SEO y publicación
+
+La landing y los dos documentos legales tienen títulos y descripciones propios, `lang="es-AR"`,
+canonical, Open Graph y Twitter/X Card. La tarjeta `summary` reutiliza los metadatos Open Graph
+y la fotografía cuadrada de 1200 × 1200 px. La landing identifica la marca y el sitio mediante JSON-LD.
+Los enlaces internos relativos resuelven a las mismas rutas canónicas; la landing se enlaza como `./`,
+sin utilizar la variante `index.html`.
+
+`robots.txt` permite el rastreo e informa `https://decauciones.com.ar/sitemap.xml`.
+El sitemap contiene exclusivamente la landing, Política de Privacidad y Términos de Uso.
+Ambos archivos forman parte de la lista de publicación en `scripts/build-config.mjs`.
+Los partials se integran durante el build y no se publican como páginas independientes.
+
+Para generar y verificar el artefacto:
+
+```bash
+npm ci
+npm run verify
+npm run preview
+```
+
+`npm run verify` valida las fuentes, genera `dist/` y revisa los archivos públicos, enlaces internos
+y anclas, metadatos SEO, indexabilidad, estructura de encabezados y enlaces legales sin JavaScript.
+También valida la correspondencia del sitemap con las URLs canónicas. El workflow de GitHub Pages
+publica exclusivamente `dist/`; servir las fuentes directamente no reproduce el HTML prerenderizado.
+
+El dominio personalizado y **Enforce HTTPS** se configuran en **Settings → Pages**, junto con el DNS
+del proveedor. Los HTML no pueden imponer redirecciones HTTP 301 ni configurar certificados.
+El registro de pruebas y los pasos para completar producción y Search Console están en [SEO.md](./SEO.md).
 
 ## Licencia y propiedad intelectual
 

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 export const root = fileURLToPath(new URL("../", import.meta.url));
 export const dist = path.join(root, "dist");
-const textExtensions = new Set([".css", ".html", ".js", ".json", ".md", ".svg", ".txt"]);
+const textExtensions = new Set([".css", ".html", ".js", ".json", ".md", ".svg", ".txt", ".xml"]);
 
 export function isTextFile(file) {
 	return textExtensions.has(path.extname(file).toLowerCase());

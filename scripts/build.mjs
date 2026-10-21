@@ -89,6 +89,35 @@ export async function buildSite() {
 			}
 
 			const document = parseHtml(await readPublicSource(page.source));
+			const includes = [];
+
+			walk(document, (node) => {
+				if (attribute(node, "data-include")) {
+					includes.push(node);
+				}
+			});
+
+			const includedFiles = includes.map((node) => attribute(node, "data-include")).sort();
+
+			if (JSON.stringify(includedFiles) !== JSON.stringify([...partials].sort())) {
+				throw new Error(`${page.source}: partials incompletos o duplicados.`);
+			}
+
+			// Publicar el layout completo para lectores y rastreadores sin JavaScript.
+
+			for (const target of includes) {
+				const source = attribute(target, "data-include");
+
+				if (!partials.includes(source)) {
+					throw new Error(`${page.source}: partial no autorizado: ${source}`);
+				}
+
+				const fragment = parseHtml(await readPublicSource(source), true);
+				target.childNodes = fragment.childNodes;
+				target.childNodes.forEach((child) => child.parentNode = target);
+				target.attrs = target.attrs.filter((attr) => attr.name !== "data-include");
+			}
+
 			const styles = [];
 			const scripts = [];
 
@@ -97,7 +126,7 @@ export async function buildSite() {
 					styles.push(node);
 				}
 
-				if (node.tagName === "script") {
+				if (node.tagName === "script" && attribute(node, "type") !== "application/ld+json") {
 					scripts.push(node);
 				}
 			});
@@ -126,10 +155,6 @@ export async function buildSite() {
 			}
 
 			await emit(page.source, await minify(serialize(document), htmlOptions));
-		}
-
-		for (const file of partials) {
-			await emit(file, await minify(await readPublicSource(file), htmlOptions));
 		}
 
 		for (const file of assets) {

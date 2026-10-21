@@ -44,6 +44,7 @@ const mimeTypes = {
 	".otf": "font/otf",
 	".png": "image/png",
 	".txt": "text/plain",
+	".xml": "application/xml",
 };
 
 const server = createServer(async (request, response) => {

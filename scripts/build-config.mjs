@@ -1,5 +1,7 @@
 // Lista positiva: agregar archivos públicos requiere una decisión explícita.
-// Las rutas relativas funcionan tanto en /decauciones/ como en un dominio propio.
+// Los recursos relativos permiten previsualizar; las URLs SEO usan el dominio definitivo.
+
+export const siteOrigin = "https://decauciones.com.ar";
 
 export const pages = [
 	{
@@ -36,6 +38,8 @@ export const externalStyles = [
 	"https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap",
 ];
 export const assets = [
+	"robots.txt",
+	"sitemap.xml",
 	"fonts/creato-display-black.otf",
 	"fonts/creato-display-bold.otf",
 	"fonts/creato-display-medium.otf",
@@ -54,7 +58,6 @@ export const assets = [
 
 export const publicFiles = [...new Set([
 	...pages.flatMap((page) => [page.source, page.bundle, page.style]),
-	...partials,
 	...assets,
 ])].sort();
 

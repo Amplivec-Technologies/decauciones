@@ -1,9 +1,9 @@
 export function initNavigation() {
-	const navigationLinks = [...document.querySelectorAll('.desktop-nav a[href^="#"], .mobile-menu nav a[href^="#"]')];
+	const navigationLinks = [...document.querySelectorAll('.desktop-nav a[href], .mobile-menu nav a[href]')];
 	const sectionLinks = new Map();
 
 	navigationLinks.forEach((link) => {
-		const section = document.querySelector(link.getAttribute("href"));
+		const section = document.getElementById(link.hash.slice(1));
 
 		if (!section) {
 			return;

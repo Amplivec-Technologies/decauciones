@@ -12,8 +12,8 @@ initQuote({
 	onInvalidated: leads.invalidateQuote,
 });
 
-initNavigation();
 void loadSharedLayout().then(() => {
+	initNavigation();
 	initFeedbackDialog();
 	initFooterContact();
 });
