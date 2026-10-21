@@ -2,16 +2,17 @@
 
 Fecha: **20 de octubre de 2026**.
 
-**Estado:** implementación y verificación local completadas. La aceptación en producción y Google Search Console
-queda pendiente: las consultas DNS públicas realizadas devolvieron `NXDOMAIN` para el dominio definitivo y `www`.
+**Estado:** implementación y verificación local completadas. El sitio está publicado en el dominio definitivo
+`https://decauciones.com`; queda pendiente publicar la corrección de sus referencias canónicas,
+normalizar HTTP y `www`, repetir las pruebas públicas y completar Google Search Console.
 
 ## URLs e indexabilidad
 
 | URL canónica | Artefacto local | Producción |
 | --- | --- | --- |
-| `https://decauciones.com.ar/` | HTTP 200, indexable, canonical propio | No verificable: NXDOMAIN |
-| `https://decauciones.com.ar/politica-de-privacidad.html` | HTTP 200, indexable, canonical propio | No verificable: NXDOMAIN |
-| `https://decauciones.com.ar/terminos-de-uso.html` | HTTP 200, indexable, canonical propio | No verificable: NXDOMAIN |
+| `https://decauciones.com/` | HTTP 200, indexable, canonical propio | HTTP 200; pendiente publicar canonical corregido |
+| `https://decauciones.com/politica-de-privacidad.html` | HTTP 200, indexable, canonical propio | HTTP 200; pendiente publicar canonical corregido |
+| `https://decauciones.com/terminos-de-uso.html` | HTTP 200, indexable, canonical propio | HTTP 200; pendiente publicar canonical corregido |
 
 “Indexable” en esta tabla describe el HTML y las respuestas del servidor local de `dist/`.
 No implica que Google haya rastreado, validado o indexado esas URLs públicas.
@@ -35,8 +36,7 @@ No implica que Google haya rastreado, validado o indexado esas URLs públicas.
 - Precarga de la imagen de fondo del hero con prioridad alta; preconexión a jsDelivr.
 - Validaciones de SEO incorporadas a `npm run build` y `npm run validate:dist`.
 
-La dirección de contacto `info@decauciones.com` se conserva como canal comercial existente;
-no se utiliza ese dominio para URLs del sitio o recursos SEO.
+La dirección `info@decauciones.com` se conserva como canal comercial y coincide con el dominio público.
 
 ## Pruebas realizadas
 
@@ -76,23 +76,39 @@ El servidor local usa `Cache-Control: no-store` y no comprime respuestas: los av
 deben contrastarse con GitHub Pages antes de atribuirlos a producción.
 Los resultados locales no reemplazan la revisión del sitio público.
 
-## Bloqueos comprobados
+### Lighthouse móvil en producción
 
-1. `curl -I https://decauciones.com.ar/` no pudo resolver el host.
-2. Las consultas A a Google Public DNS para `decauciones.com.ar` y `www.decauciones.com.ar`
-   devolvieron `Status: 3` (`NXDOMAIN`). También falló la recuperación HTTPS mediante la herramienta web.
-3. GitHub CLI no tiene una sesión autenticada disponible; no se pudo consultar la configuración remota de Pages.
-4. No hay una sesión autenticada de Google Search Console disponible para verificar la propiedad,
+Lighthouse **12.8.2**, configuración móvil predeterminada, ejecutado el 21/10/2026 a las 00:07 UTC.
+
+| Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Landing | 78 | 100 | 100 | 100 | 4,0 s | 0 |
+| Política de Privacidad | 90 | 100 | 100 | 100 | 2,9 s | 0 |
+| Términos de Uso | 92 | 100 | 100 | 100 | 2,8 s | 0 |
+
+Las tres ejecuciones finalizaron sin advertencias. Estos resultados corresponden al despliegue anterior
+a la corrección del dominio canónico y deben repetirse luego de publicar el artefacto actualizado.
+
+## Verificación inicial de producción
+
+1. `https://decauciones.com/` responde HTTP 200 desde GitHub Pages.
+2. Las tres páginas, `robots.txt`, `sitemap.xml`, la imagen social y los favicons son públicos.
+3. La versión publicada todavía declara el dominio incorrecto `.com.ar` en canonical, Open Graph,
+   JSON-LD, `robots.txt` y `sitemap.xml`; el código fuente ya utiliza `https://decauciones.com`.
+4. `http://decauciones.com/` responde HTTP 200 y no redirige a HTTPS.
+5. `www.decauciones.com` tiene un CNAME correcto hacia `amplivec-technologies.github.io` y GitHub Pages
+   responde con una redirección 301 al dominio raíz, pero el certificado presentado todavía no incluye `www`.
+6. No se observa una cabecera `X-Robots-Tag` que bloquee la indexación.
+7. GitHub CLI no tiene una sesión autenticada disponible para consultar o corregir la configuración remota de Pages.
+8. No hay una sesión autenticada de Google Search Console disponible para verificar la propiedad,
    enviar el sitemap o inspeccionar las URLs.
 
 ## Pasos pendientes para completar DC-11
 
-1. **Dominio y alojamiento.** Revisar la delegación DNS y los registros para GitHub Pages.
-   Configurar `decauciones.com.ar` como dominio personalizado en **Settings → Pages** y habilitar
-   **Enforce HTTPS** cuando el certificado esté disponible. Configurar también `www` para que Pages
-   lo redirija al dominio preferido. Con despliegue por Actions, un archivo `CNAME` por sí solo
-   no configura el dominio personalizado.
-2. **Publicación.** Publicar el nuevo artefacto `dist/` mediante el workflow del repositorio.
+1. **Publicación.** Publicar el artefacto corregido mediante el workflow del repositorio.
+2. **Dominio y alojamiento.** Activar **Enforce HTTPS** en **Settings → Pages**.
+   Esperar o regenerar el certificado de Pages para que incluya `www.decauciones.com`;
+   el CNAME y la redirección al dominio raíz ya están configurados.
 3. **Verificación HTTP real.** Confirmar 200 sin autenticación para las tres URLs canónicas,
    `robots.txt`, `sitemap.xml`, imagen social y favicon; comprobar ausencia de `X-Robots-Tag: noindex`
    y de bloqueos en el HTML servido. Revisar enlaces, consola y recursos sobre producción.
@@ -102,9 +118,9 @@ Los resultados locales no reemplazan la revisión del sitio público.
    `/index.html` a `/`: se usa canonical y todos los enlaces apuntan a `/`.
 5. **Rendimiento público.** Repetir Lighthouse o PageSpeed Insights móvil sobre las tres URLs;
    registrar resultados, fecha y cualquier corrección necesaria.
-6. **Propiedad en Search Console.** Crear o seleccionar la propiedad de dominio `decauciones.com.ar`.
+6. **Propiedad en Search Console.** Crear o seleccionar la propiedad de dominio `decauciones.com`.
    Incorporar al DNS el TXT exacto que entregue Google, esperar su propagación y verificar la propiedad.
-7. **Sitemap.** Enviar `https://decauciones.com.ar/sitemap.xml` y confirmar que se pueda recuperar.
+7. **Sitemap.** Enviar `https://decauciones.com/sitemap.xml` y confirmar que se pueda recuperar.
 8. **Inspección.** Inspeccionar cada una de las tres URLs, ejecutar la prueba de URL publicada,
    comprobar rastreo/indexación permitidos y canonical declarado; solicitar indexación cuando corresponda.
    Registrar y resolver bloqueos detectados.

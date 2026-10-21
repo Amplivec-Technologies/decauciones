@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://decauciones.com.ar/sitemap.xml
+Sitemap: https://decauciones.com/sitemap.xml

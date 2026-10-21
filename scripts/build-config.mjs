@@ -1,7 +1,7 @@
 // Lista positiva: agregar archivos públicos requiere una decisión explícita.
 // Los recursos relativos permiten previsualizar; las URLs SEO usan el dominio definitivo.
 
-export const siteOrigin = "https://decauciones.com.ar";
+export const siteOrigin = "https://decauciones.com";
 
 export const pages = [
 	{

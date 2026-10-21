@@ -139,7 +139,7 @@ no acredita su publicación ni una aprobación jurídica posterior.
 Comparten navbar, footer, tokens y estilos generales; `css/legal.css` define el layout documental.
 El footer muestra centrados el copyright con enlace a Amplivec Technologies, los Términos de Uso
 y la Política de Privacidad, separados por `|`. Las tres páginas permiten la indexación y declaran
-su URL canónica en `https://decauciones.com.ar`.
+su URL canónica en `https://decauciones.com`.
 
 ### Operación, datos y accesos
 
@@ -187,7 +187,7 @@ y la fotografía cuadrada de 1200 × 1200 px. La landing identifica la marca y e
 Los enlaces internos relativos resuelven a las mismas rutas canónicas; la landing se enlaza como `./`,
 sin utilizar la variante `index.html`.
 
-`robots.txt` permite el rastreo e informa `https://decauciones.com.ar/sitemap.xml`.
+`robots.txt` permite el rastreo e informa `https://decauciones.com/sitemap.xml`.
 El sitemap contiene exclusivamente la landing, Política de Privacidad y Términos de Uso.
 Ambos archivos forman parte de la lista de publicación en `scripts/build-config.mjs`.
 Los partials se integran durante el build y no se publican como páginas independientes.
