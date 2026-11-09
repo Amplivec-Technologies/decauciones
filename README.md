@@ -30,8 +30,9 @@ Las expensas mensuales son opcionales y se consideran iguales a cero cuando el c
 
 &nbsp;
 Debajo del costo base se muestra el pago de contado con un 15% de descuento sin tope
-por transferencia, billetera virtual o efectivo, y la alternativa de hasta 12 cuotas sin interés
-con tarjeta de crédito de Banco Hipotecario, sujeta a las condiciones vigentes.
+por transferencia, billetera virtual o efectivo, la alternativa de hasta 12 cuotas sin interés
+con tarjeta de crédito de Banco Hipotecario, sujeta a las condiciones vigentes, y la financiación
+en hasta 12 cuotas con interés con tarjeta de crédito de cualquier banco.
 El descuento se aplica sobre el costo total de la caución, sin modificar la fórmula base.
 Los importes se calculan en centavos con `BigInt`, sin tope comercial de monto, y se redondean al centavo más cercano.
 
